@@ -1,0 +1,787 @@
+/******************************************************************************
+ *
+ * اسم الملف:
+ * main.css
+ *
+ * =============================================================================
+ * وظيفة الملف:
+ * =============================================================================
+ *
+ * ملف التصميم الرئيسي للموقع.
+ *
+ * الهوية:
+ * - شركة مقاولات سعودية
+ * - تصميم رسمي هندسي
+ * - دعم اللغة العربية RTL
+ *
+ *****************************************************************************/
+
+
+/* ======================================================
+   الإعدادات العامة
+====================================================== */
+
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+
+
+body{
+
+    font-family:
+
+    "Tahoma",
+    "Arial",
+    sans-serif;
+
+    direction:rtl;
+
+    background:#ffffff;
+
+    color:#222;
+
+    line-height:1.8;
+
+}
+
+
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+
+.home-page{
+
+    width:100%;
+
+}
+
+
+
+/* ======================================================
+   Navbar - الهيدر
+====================================================== */
+
+
+.main-header{
+
+
+    width:100%;
+
+    height:90px;
+
+    background:#0b1f3a;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 60px;
+
+    color:white;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+
+
+.brand{
+
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+
+.company-logo{
+
+    width:60px;
+
+    height:60px;
+
+    object-fit:contain;
+
+}
+
+
+
+.company-name h2{
+
+
+    font-size:22px;
+
+    color:#d4af37;
+
+}
+
+
+
+.company-name span{
+
+
+    font-size:13px;
+
+    color:#ddd;
+
+}
+
+
+
+.navigation{
+
+
+    display:flex;
+
+    gap:25px;
+
+}
+
+
+
+.navigation a{
+
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+
+
+.navigation a:hover{
+
+
+    color:#d4af37;
+
+}
+
+
+
+.contact-button{
+
+
+    background:#d4af37;
+
+    padding:10px 25px;
+
+    border-radius:5px;
+
+    color:#0b1f3a;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+    text-decoration:none;
+
+}
+.contact-button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+
+/* ======================================================
+   Hero Section
+====================================================== */
+
+
+.hero{
+
+
+    height:650px;
+
+    background:
+
+    linear-gradient(
+        rgba(11,31,58,.85),
+        rgba(11,31,58,.85)
+    ),
+
+    url("/images/projects/hero.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+
+
+.hero-content{
+
+
+    width:60%;
+
+    padding-right:80px;
+
+    color:white;
+
+}
+
+
+
+.hero h1{
+
+
+    font-size:48px;
+
+    line-height:1.4;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.hero p{
+
+
+    font-size:20px;
+
+    margin-bottom:35px;
+
+}
+
+
+
+.hero-actions{
+
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+
+
+.btn-primary{
+
+
+    background:#d4af37;
+
+    color:#0b1f3a;
+
+    padding:14px 35px;
+
+    border-radius:5px;
+
+    font-weight:bold;
+
+}
+
+
+
+.btn-secondary{
+
+
+    border:2px solid white;
+
+    color:white;
+
+    padding:12px 35px;
+
+    border-radius:5px;
+
+}
+
+
+
+
+
+/* ======================================================
+   الأقسام العامة
+====================================================== */
+
+
+.section-container{
+
+
+    width:85%;
+
+    margin:auto;
+
+}
+
+
+
+section h2{
+
+
+    text-align:center;
+
+    font-size:36px;
+
+    margin-bottom:40px;
+
+    color:#0b1f3a;
+
+}
+
+
+
+
+
+/* ======================================================
+   About
+====================================================== */
+
+
+.about-section{
+
+
+    padding:80px 0;
+
+    background:#f7f7f7;
+
+}
+
+
+
+.about-section p{
+
+
+    text-align:center;
+
+    font-size:20px;
+
+}
+
+
+
+
+
+/* ======================================================
+   Services
+====================================================== */
+
+
+.services-section{
+
+
+    padding:80px 0;
+
+}
+
+
+
+.cards{
+
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+
+.card{
+
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:10px;
+
+    box-shadow:
+
+    0 5px 20px rgba(0,0,0,.1);
+
+    text-align:center;
+
+    border-top:4px solid #d4af37;
+
+}
+
+
+
+.card h3{
+
+
+    color:#0b1f3a;
+
+    margin-bottom:15px;
+
+}
+
+
+
+
+
+/* ======================================================
+   Statistics
+====================================================== */
+
+
+.numbers-section{
+
+
+    background:#0b1f3a;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:80px;
+
+    padding:70px;
+
+}
+
+
+
+.number-box{
+
+
+    text-align:center;
+
+}
+
+
+
+.number-box strong{
+
+
+    display:block;
+
+    font-size:45px;
+
+    color:#d4af37;
+
+}
+
+
+
+
+
+/* ======================================================
+   Projects
+====================================================== */
+
+
+.projects-section{
+
+
+    padding:80px 0;
+
+    background:#f7f7f7;
+
+}
+
+
+
+.project-box{
+
+
+    background:white;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:10px;
+
+}
+
+
+
+
+
+/* ======================================================
+   Contact Banner
+====================================================== */
+
+
+.contact-section{
+
+
+    background:#d4af37;
+
+    padding:70px;
+
+    text-align:center;
+
+}
+
+
+
+.contact-section h2{
+
+
+    color:#0b1f3a;
+
+}
+
+
+
+.contact-section .btn-primary{
+
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    background:#0b1f3a;
+
+    color:white;
+
+}
+
+
+
+
+
+/* ======================================================
+   Footer
+====================================================== */
+
+
+.main-footer{
+
+
+    background:#071426;
+
+    color:white;
+
+    padding:50px;
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+
+
+.footer-bottom{
+
+
+    grid-column:
+
+    1 / -1;
+
+    text-align:center;
+
+    border-top:1px solid #444;
+
+    padding-top:20px;
+
+}
+/*==================================================
+شعارات العملاء
+==================================================*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* الجوال */
+
+@media(max-width:900px){
+
+
+    .clients-grid{
+
+
+        grid-template-columns:
+
+        repeat(2,1fr);
+
+
+    }
+
+
+}
+
+
+
+@media(max-width:500px){
+
+
+    .clients-grid{
+
+
+        grid-template-columns:
+
+        1fr;
+
+
+    }
+
+
+}
+/* ======================================================
+   شريط شعارات العملاء المتحرك
+====================================================== */
+
+
+/* ======================================================
+   قسم العملاء السابقين - شريط شعارات متحرك احترافي
+====================================================== */
+
+/* حاوية الشريط */
+
+/* تأثير تدرج عند الأطراف */
+
+
+    background:linear-gradient(to left, #f7f7f7, transparent);
+
+
+
+/* مسار الشعارات */
+
+
+/* إيقاف الحركة عند المرور */
+
+
+
+/* بطاقة الشعار */
+
+/* ======================================================
+   Responsive للجوال
+====================================================== */
+
+
+@media(max-width:900px){
+
+
+    .main-header{
+
+
+        flex-direction:column;
+
+        height:auto;
+
+        padding:20px;
+
+    }
+
+
+
+    .navigation{
+
+
+        flex-direction:column;
+
+        text-align:center;
+
+        margin:20px;
+
+    }
+
+
+
+    .hero-content{
+
+
+        width:100%;
+
+        padding:30px;
+
+        text-align:center;
+
+    }
+
+
+
+    .hero h1{
+
+
+        font-size:32px;
+
+    }
+
+
+
+    .cards{
+
+
+        grid-template-columns:1fr;
+
+    }
+
+
+
+    .numbers-section{
+
+
+        flex-direction:column;
+
+        gap:30px;
+
+    }
+
+
+
+    .main-footer{
+
+
+        grid-template-columns:1fr;
+
+    }
+    /* حركة شعارات العملاء */
+
+
+
+}
