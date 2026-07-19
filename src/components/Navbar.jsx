@@ -3,104 +3,178 @@
  * اسم الملف:
  * Navbar.jsx
  *
+ * =============================================================================
+ * وظيفة الملف:
+ * =============================================================================
+ *
+ * الهيدر الرئيسي للموقع.
+ *
+ * يحتوي على:
+ *
+ * - شعار الشركة.
+ * - اسم الشركة.
+ * - روابط الصفحات الرئيسية.
+ * - زر التواصل.
+ *
+ * ملاحظة:
+ * هذا الجزء يظهر في أعلى جميع صفحات الموقع.
+ *
  *****************************************************************************/
-
 import { useState } from "react";
 import LanguageSwitcher from "./LanguageSwitcher";
+function Navbar(){
 
-function Navbar() {
-
-    const [menuOpen, setMenuOpen] = useState(false);
 
     return (
 
-        <header className="main-header">
 
-            {/* الشعار واسم الشركة */}
+        <header className="main-header">
+            
+            <div className="header-container"></div>
+
+
+            {/* 
+                الجزء الخاص بالشعار واسم الشركة
+
+                يمكن تغيير الاسم لاحقاً باسم الشركة الحقيقي
+            */}
 
             <div className="brand">
 
+
                 <img
-                    src="/images/clients/logo.png"
-                    alt="شعار شركة عالم الأوائل"
+
+                    src="/images\clients\logo.png"
+
+                    alt="شعار شركة المقاولات"
+
                     className="company-logo"
+
                 />
+
+
 
                 <div className="company-name">
 
+
                     <h2>
+
                         شركة عالم الأوائل
+
                     </h2>
 
+
                     <span>
-                        Alam Al-Awael Trading & Contracting Co.
+
+
                     </span>
 
+
                 </div>
+
+
 
             </div>
 
 
-            {/* زر القائمة للجوال */}
-
-            <button
-                className="menu-toggle"
-                onClick={() => setMenuOpen(!menuOpen)}
-                aria-label="القائمة"
-            >
-
-                ☰
-
-            </button>
 
 
-            {/* القائمة */}
 
-            <nav className={menuOpen ? "navigation active" : "navigation"}>
+            {/*
+                قائمة التنقل الرئيسية
+
+                يمكن إضافة أو حذف روابط حسب صفحات الموقع
+            */}
+
+
+            <nav className="navigation">
+
 
                 <a href="/">
+
                     الرئيسية
+
                 </a>
+
+
 
                 <a href="/about">
+
                     من نحن
+
                 </a>
+
+
 
                 <a href="/services">
+
                     خدماتنا
+
                 </a>
+
+
 
                 <a href="/projects">
+
                     مشاريعنا
+
                 </a>
 
+
+
                 <a href="/contact">
+
                     تواصل معنا
+
                 </a>
+
 
             </nav>
 
 
-            {/* زر الاتصال */}
+
+
+
+            {/*
+                زر الاتصال السريع
+
+                يتم تغيير الرقم لاحقاً
+            */}
+
 
             <a
-                href="tel:+966559672075"
+
+                href="tel:+966500000000"
+
                 className="contact-button"
+
             >
 
                 اتصل بنا
 
+
             </a>
-
-
-            {/* تغيير اللغة */}
+            {/* 
+                 زر تغيير اللغة
+                 يسمح للزائر بالتبديل بين العربية والإنجليزية
+            */}
 
             <LanguageSwitcher />
 
+
+
         </header>
+
 
     );
 
+
 }
+
+
+
+/*
+    تصدير المكون لاستخدامه داخل الصفحات
+*/
 
 export default Navbar;
