@@ -621,6 +621,18 @@ function Home(){
 
 </section>
 
+<ClientsMarquee />
+
+<section className="contact-section"></section>
+
+
+
+
+{/* ============================
+    التواصل
+============================ */}
+
+<section className="contact-section"></section>
 
 
 
