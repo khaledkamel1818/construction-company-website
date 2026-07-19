@@ -44,7 +44,7 @@ function Navbar(){
 
                 <img
 
-                    src="/images/logo.png"
+                    src="/images\clients\logo.png"
 
                     alt="شعار شركة المقاولات"
 
@@ -66,7 +66,6 @@ function Navbar(){
 
                     <span>
 
-                        Al Awail World Contracting Company
 
                     </span>
 
