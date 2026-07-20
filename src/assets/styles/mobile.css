@@ -1,0 +1,394 @@
+/*======================================================
+Mobile Responsive Styles
+======================================================*/
+
+/* Mobile Menu - Hamburger */
+.mobile-menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:10px;
+    z-index:1001;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after{
+    display:block;
+    width:28px;
+    height:3px;
+    background:#ffffff;
+    border-radius:3px;
+    position:relative;
+    transition:all .3s ease;
+}
+
+.hamburger::before,
+.hamburger::after{
+    content:"";
+    position:absolute;
+    left:0;
+}
+
+.hamburger::before{
+    top:-10px;
+}
+
+.hamburger::after{
+    bottom:-10px;
+}
+
+.hamburger.active{
+    background:transparent;
+}
+
+.hamburger.active::before{
+    transform:rotate(45deg) translate(7px, 7px);
+}
+
+.hamburger.active::after{
+    transform:rotate(-45deg) translate(7px, -7px);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+/* Mobile Menu Active */
+@media (max-width:768px){
+    .mobile-menu-btn{
+        display:block;
+    }
+    
+    .navigation{
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:#0B2A4A;
+        flex-direction:column;
+        padding:20px;
+        gap:15px;
+        box-shadow:0 10px 30px rgba(0,0,0,.2);
+        z-index:1000;
+    }
+    
+    .navigation.active{
+        display:flex;
+    }
+    
+    .header-actions{
+        display:none;
+    }
+    
+    .main-header{
+        flex-wrap:wrap;
+    }
+}
+
+/* Mobile Improvements - 480px */
+@media (max-width:480px){
+    .hero{
+        min-height:450px !important;
+        padding:0 15px;
+    }
+    
+    .hero h1{
+        font-size:24px !important;
+        line-height:1.4;
+    }
+    
+    .hero p{
+        font-size:15px !important;
+    }
+    
+    .hero-content{
+        padding:30px 20px !important;
+    }
+    
+    .cards{
+        grid-template-columns:1fr !important;
+        gap:20px;
+    }
+    
+    .card{
+        padding:25px 20px;
+    }
+    
+    .card h3{
+        font-size:20px;
+    }
+    
+    .card p{
+        font-size:15px;
+    }
+    
+    .numbers-section{
+        grid-template-columns:1fr !important;
+        padding:40px 20px;
+        gap:20px;
+    }
+    
+    .number-box{
+        padding:25px 15px;
+    }
+    
+    .number-box strong{
+        font-size:32px;
+    }
+    
+    .number-box span{
+        font-size:14px;
+    }
+    
+    .projects-grid{
+        grid-template-columns:1fr !important;
+        gap:20px;
+    }
+    
+    .project-box img{
+        height:180px !important;
+    }
+    
+    .contact-section{
+        padding:30px 15px;
+    }
+    
+    .contact-section h2{
+        font-size:22px !important;
+    }
+    
+    .contact-section p{
+        font-size:15px !important;
+    }
+    
+    .btn-primary,
+    .btn-secondary{
+        padding:12px 20px;
+        font-size:15px;
+    }
+    
+    .section-container{
+        width:95%;
+    }
+    
+    .main-footer{
+        padding:40px 20px 20px;
+    }
+    
+    .footer-content{
+        grid-template-columns:1fr !important;
+        gap:30px;
+    }
+    
+    .footer-about p{
+        font-size:15px;
+    }
+}
+
+/* Mobile Improvements - 375px (iPhone SE) */
+@media (max-width:375px){
+    .hero{
+        min-height:400px !important;
+    }
+    
+    .hero h1{
+        font-size:22px !important;
+    }
+    
+    .company-name h2{
+        font-size:16px;
+    }
+    
+    .company-name span{
+        font-size:11px;
+    }
+    
+    .company-logo{
+        width:60px;
+        height:60px;
+    }
+}
+
+/* Mobile Clients Marquee */
+@media (max-width:768px){
+    .client-logo{
+        width:140px;
+        height:80px;
+        margin:0 8px;
+    }
+    
+    .client-logo img{
+        width:110px;
+        height:50px;
+    }
+}
+
+@media (max-width:480px){
+    .client-logo{
+        width:120px;
+        height:70px;
+        margin:0 5px;
+    }
+    
+    .client-logo img{
+        width:90px;
+        height:45px;
+    }
+    
+    .clients-section h2{
+        font-size:28px;
+    }
+}
+
+/* Mobile About Page */
+@media (max-width:480px){
+    .history-stats{
+        grid-template-columns:1fr 1fr;
+    }
+    
+    .history-badge{
+        width:100px;
+        height:100px;
+        left:10px;
+        bottom:10px;
+    }
+    
+    .badge-year{
+        font-size:28px;
+    }
+    
+    .vm-card{
+        padding:30px 20px;
+    }
+    
+    .vm-icon{
+        font-size:36px;
+    }
+    
+    .vm-card h3{
+        font-size:22px;
+    }
+}
+
+/* Mobile Contact Page */
+@media (max-width:480px){
+    .contact-grid{
+        grid-template-columns:1fr !important;
+        gap:20px;
+    }
+    
+    .contact-info,
+    .contact-form{
+        padding:20px;
+    }
+    
+    .contact-item{
+        flex-direction:column;
+        text-align:center;
+    }
+    
+    .contact-icon{
+        margin:0 auto 10px;
+    }
+}
+
+/* Mobile Services Page */
+@media (max-width:480px){
+    .services-grid{
+        grid-template-columns:1fr !important;
+    }
+    
+    .division-header{
+        padding:20px;
+    }
+    
+    .service-image{
+        height:160px;
+    }
+    
+    .service-content{
+        padding:20px;
+    }
+}
+
+/* Mobile Partners Page */
+@media (max-width:480px){
+    .partners-grid{
+        grid-template-columns:1fr !important;
+    }
+    
+    .partner-card{
+        padding:30px 20px;
+    }
+}
+
+/* Mobile Form Inputs */
+@media (max-width:480px){
+    .contact-form input,
+    .contact-form textarea{
+        padding:12px 15px;
+        font-size:14px;
+    }
+    
+    .contact-form button{
+        padding:12px 20px;
+        font-size:15px;
+    }
+}
+
+/* Mobile Typography */
+@media (max-width:480px){
+    section h2{
+        font-size:26px !important;
+    }
+    
+    .section-description{
+        font-size:15px !important;
+    }
+    
+    .services-intro{
+        font-size:16px !important;
+    }
+    
+    .projects-intro{
+        font-size:16px !important;
+    }
+}
+
+/* Mobile Touch Improvements */
+@media (max-width:768px){
+    .btn-primary,
+    .btn-secondary,
+    .contact-button{
+        min-height:44px;
+    }
+    
+    .navigation a{
+        min-height:44px;
+        display:flex;
+        align-items:center;
+    }
+}
+
+/* Mobile Header Improvements */
+@media (max-width:768px){
+    .main-header{
+        height:auto;
+        min-height:70px;
+        padding:15px 20px;
+    }
+    
+    .brand{
+        flex-direction:column;
+        text-align:center;
+    }
+    
+    .company-name{
+        text-align:center;
+    }
+}

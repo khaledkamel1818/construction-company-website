@@ -50,7 +50,7 @@ html{
 body{
 
     font-family:
-    "Cairo",
+    "Tajawal",
     "Tahoma",
     sans-serif;
 
@@ -174,6 +174,27 @@ Navbar
 
     0 10px 30px rgba(0,0,0,.08);
 
+}
+
+.header-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    max-width:1300px;
+    margin:0 auto;
+}
+
+.main-header .brand{
+    flex-shrink:0;
+}
+
+.main-header .navigation{
+    flex-shrink:0;
+}
+
+.main-header .header-actions{
+    flex-shrink:0;
 }
 
 .brand{

@@ -125,17 +125,46 @@
 
     .client-logo{
 
-        width:170px;
-        height:90px;
-        margin:0 10px;
+        width:140px;
+        height:80px;
+        margin:0 8px;
 
     }
 
 
     .client-logo img{
 
+        width:110px;
+        height:50px;
+
+    }
+
+
+}
+
+@media(max-width:480px){
+
+
+    .client-logo{
+
         width:120px;
-        height:55px;
+        height:70px;
+        margin:0 5px;
+
+    }
+
+
+    .client-logo img{
+
+        width:90px;
+        height:45px;
+
+    }
+
+
+    .clients-section h2{
+
+        font-size:28px;
 
     }
 
