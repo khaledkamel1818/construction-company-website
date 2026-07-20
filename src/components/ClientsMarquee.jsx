@@ -1,7 +1,8 @@
 import "../assets/styles/clients-marquee.css";
 
 
-function ClientsMarquee(){
+function ClientsMarquee() {
+    const language = localStorage.getItem("language") || "ar";
 
     const clients = [
         "/images/clients/Picture4.png",
@@ -15,50 +16,28 @@ function ClientsMarquee(){
         "/images/clients/Picture12.png",
     ];
 
-
     return (
-
         <section className="clients-section">
-
             <div className="section-container">
-
                 <h2>
-                    شركاء النجاح
+                    {language === "ar" ? "شركاء النجاح" : "Success Partners"}
                 </h2>
 
-
                 <div className="clients-marquee">
-
                     <div className="clients-track">
-
-
-                        {[...clients, ...clients].map((client,index)=>(
-
-                            <div
-                                className="client-logo"
-                                key={index}
-                            >
-
+                        {[...clients, ...clients].map((client, index) => (
+                            <div className="client-logo" key={index}>
                                 <img
                                     src={client}
-                                    alt="عميل"
+                                    alt={language === "ar" ? "عميل" : "Client"}
                                 />
-
                             </div>
-
                         ))}
-
-
                     </div>
-
                 </div>
-
             </div>
-
         </section>
-
     );
-
 }
 
 

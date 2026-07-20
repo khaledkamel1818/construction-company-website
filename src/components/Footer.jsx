@@ -1,125 +1,72 @@
-/******************************************************************************
- *
- * Footer.jsx
- *
- * الفوتر الرئيسي للموقع
- *
- *****************************************************************************/
+import { Link } from "react-router-dom";
+import company from "../data/company";
 
 function Footer() {
-
     const currentYear = new Date().getFullYear();
+    const language = localStorage.getItem("language") || "ar";
 
     return (
-
         <footer className="main-footer">
 
-
-            {/* ======================================================
-                نبذة عن الشركة
-            ====================================================== */}
-
             <div className="footer-about">
-
                 <h3>
-                    شركة عالم الأوائل للتجارة والمقاولات
+                    {language === "ar" ? "شركة عالم الأوائل للتجارة والمقاولات" : "Alam Al-Awael Trading and Contracting Co."}
                 </h3>
-
                 <p>
-                    شركة سعودية تأسست عام 2013، متخصصة في أعمال المقاولات
-                    العامة، والبنية التحتية، وشبكات الاتصالات والألياف الضوئية،
-                    إضافة إلى حلول التجارة وتقنية المعلومات، وفق أعلى معايير
-                    الجودة وبما يتوافق مع مستهدفات رؤية المملكة 2030.
+                    {language === "ar"
+                        ? "شركة سعودية تأسست عام 2013، متخصصة في أعمال المقاولات العامة، والبنية التحتية، وشبكات الاتصالات والألياف الضوئية، إضافة إلى حلول التجارة وتقنية المعلومات، وفق أعلى معايير الجودة وبما يتوافق مع مستهدفات رؤية المملكة 2030."
+                        : "A Saudi company established in 2013, specialized in general contracting, infrastructure, telecommunications and fiber optic networks, in addition to trade and IT solutions, according to the highest quality standards and in line with Saudi Vision 2030."}
                 </p>
-
             </div>
-
-
-
-            {/* ======================================================
-                روابط سريعة
-            ====================================================== */}
 
             <div className="footer-links">
-
                 <h3>
-                    روابط سريعة
+                    {language === "ar" ? "روابط سريعة" : "Quick Links"}
                 </h3>
-
                 <ul>
-
-                    <li><a href="/">الرئيسية</a></li>
-
-                    <li><a href="/about">من نحن</a></li>
-
-                    <li><a href="/services">خدماتنا</a></li>
-
-                    <li><a href="/projects">مشاريعنا</a></li>
-
-                    <li><a href="/contact">تواصل معنا</a></li>
-
+                    <li><Link to="/">{language === "ar" ? "الرئيسية" : "Home"}</Link></li>
+                    <li><Link to="/about">{language === "ar" ? "من نحن" : "About Us"}</Link></li>
+                    <li><Link to="/services">{language === "ar" ? "خدماتنا" : "Our Services"}</Link></li>
+                    <li><Link to="/projects">{language === "ar" ? "مشاريعنا" : "Projects"}</Link></li>
+                    <li><Link to="/contact">{language === "ar" ? "تواصل معنا" : "Contact Us"}</Link></li>
                 </ul>
-
             </div>
 
-
-
-            {/* ======================================================
-                بيانات التواصل
-            ====================================================== */}
-
             <div className="footer-contact">
-
                 <h3>
-                    تواصل معنا
+                    {language === "ar" ? "تواصل معنا" : "Contact Us"}
                 </h3>
-
                 <p>
-                    📍 الرياض، المملكة العربية السعودية
+                    📍 {language === "ar" ? company.addressAr : company.addressEn}
                 </p>
-
                 <p>
                     📞
                     <span className="phone-number">
-                        +966 55 967 2075
+                        {company.phone}
                     </span>
                 </p>
-
                 <p>
                     📞
                     <span className="phone-number">
-                        +966 55 839 6796
+                        {company.phone2}
                     </span>
                 </p>
-
                 <p>
                     ✉️
                     <span className="email-address">
-                        info@alam-alaweal.com.sa
+                        {company.email}
                     </span>
                 </p>
-
             </div>
 
-
-
-            {/* ======================================================
-                حقوق النشر
-            ====================================================== */}
-
             <div className="footer-bottom">
-
                 <p>
-                    © {currentYear} شركة عالم الأوائل للتجارة والمقاولات.
-                    جميع الحقوق محفوظة.
+                    © {currentYear} {company.nameAr}. {language === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
                 </p>
-
             </div>
 
         </footer>
-
     );
-
 }
 
 export default Footer;

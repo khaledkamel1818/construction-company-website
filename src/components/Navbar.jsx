@@ -1,180 +1,47 @@
-/******************************************************************************
- *
- * اسم الملف:
- * Navbar.jsx
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * الهيدر الرئيسي للموقع.
- *
- * يحتوي على:
- *
- * - شعار الشركة.
- * - اسم الشركة.
- * - روابط الصفحات الرئيسية.
- * - زر التواصل.
- *
- * ملاحظة:
- * هذا الجزء يظهر في أعلى جميع صفحات الموقع.
- *
- *****************************************************************************/
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import company from "../data/company";
+import navigation from "../data/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
-function Navbar(){
 
+function Navbar() {
+    const [mobileMenu, setMobileMenu] = useState(false);
+    const language = localStorage.getItem("language") || "ar";
+    const direction = language === "ar" ? "rtl" : "ltr";
 
     return (
+        <header className="main-header" dir={direction}>
 
-
-        <header className="main-header">
-            
             <div className="header-container"></div>
 
-
-            {/* 
-                الجزء الخاص بالشعار واسم الشركة
-
-                يمكن تغيير الاسم لاحقاً باسم الشركة الحقيقي
-            */}
-
-            <div className="brand">
-
-
+            <a href="/" className="brand">
                 <img
-
-                    src="/images\clients\logo.png"
-
-                    alt="شعار شركة المقاولات"
-
+                    src="/images/clients/logo.png"
+                    alt={language === "ar" ? company.nameAr : company.nameEn}
                     className="company-logo"
-
                 />
-
-
-
                 <div className="company-name">
-
-
-                    <h2>
-
-                        شركة عالم الأوائل
-
-                    </h2>
-
-
-                    <span>
-
-
-                    </span>
-
-
+                    <h2>{language === "ar" ? company.shortNameAr : company.shortNameEn}</h2>
+                    <span>{language === "ar" ? company.nameAr : company.nameEn}</span>
                 </div>
-
-
-
-            </div>
-
-
-
-
-
-            {/*
-                قائمة التنقل الرئيسية
-
-                يمكن إضافة أو حذف روابط حسب صفحات الموقع
-            */}
-
+            </a>
 
             <nav className="navigation">
-
-
-                <a href="/">
-
-                    الرئيسية
-
-                </a>
-
-
-
-                <a href="/about">
-
-                    من نحن
-
-                </a>
-
-
-
-                <a href="/services">
-
-                    خدماتنا
-
-                </a>
-
-
-
-                <a href="/projects">
-
-                    مشاريعنا
-
-                </a>
-
-
-
-                <a href="/contact">
-
-                    تواصل معنا
-
-                </a>
-
-
+                {navigation.map((item) => (
+                    <Link key={item.id} to={item.path}>
+                        {language === "ar" ? item.nameAr : item.nameEn}
+                    </Link>
+                ))}
             </nav>
 
-
-
-
-
-            {/*
-                زر الاتصال السريع
-
-                يتم تغيير الرقم لاحقاً
-            */}
-
-
-            <a
-
-                href="tel:+966500000000"
-
-                className="contact-button"
-
-            >
-
-                اتصل بنا
-
-
+            <a href={`tel:${company.phone}`} className="contact-button">
+                {language === "ar" ? "اتصل بنا" : "Call Us"}
             </a>
-            {/* 
-                 زر تغيير اللغة
-                 يسمح للزائر بالتبديل بين العربية والإنجليزية
-            */}
 
             <LanguageSwitcher />
 
-
-
         </header>
-
-
     );
-
-
 }
-
-
-
-/*
-    تصدير المكون لاستخدامه داخل الصفحات
-*/
 
 export default Navbar;

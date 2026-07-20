@@ -1,244 +1,165 @@
-/******************************************************************************
- *
- * اسم الملف:
- * services.js
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * تخزين بيانات خدمات شركة المقاولات.
- *
- * يتم استخدامه بواسطة:
- *
- * 1- صفحة Services.jsx
- * 2- مكون ServiceCard.jsx
- * 3- الصفحة الرئيسية Home.jsx
- *
- *
- * =============================================================================
- * طريقة إضافة خدمة جديدة:
- * =============================================================================
- *
- * فقط قم بإضافة عنصر جديد داخل المصفوفة.
- *
- * لا تحتاج إلى تعديل أي ملف آخر.
- *
- *****************************************************************************/
-
-
-
-/******************************************************************************
- *
- * قائمة خدمات الشركة
- *
- *****************************************************************************/
-
-
 const services = [
 
-
+    // ====================================================================
+    // فرع المقاولات
+    // ====================================================================
 
     {
-        /**********************************************************************
-         * خدمة الإنشاءات العامة
-         **********************************************************************/
-
         id: 1,
+        division: "contracting",
+        divisionAr: "فرع المقاولات",
+        divisionEn: "Contracting Branch",
 
-
-        titleAr: "الإنشاءات العامة",
-
-
-        titleEn: "General Construction",
-
+        titleAr: "أعمال البنية التحتية للاتصالات",
+        titleEn: "Telecommunications Infrastructure",
 
         descriptionAr:
-            "تنفيذ مشاريع البناء والإنشاءات العامة وفق أعلى معايير الجودة والسلامة.",
-
-
+            "تنفيذ مشاريع شبكات الاتصالات والبنية التحتية للقطاعين الحكومي والخاص، بالشراكة مع كبرى شركات الاتصالات في المملكة.",
         descriptionEn:
-            "Execution of construction projects according to the highest quality and safety standards.",
+            "Execution of telecommunications network and infrastructure projects for government and private sectors.",
 
-
-
-        image:
-            "/images/services/construction.jpg"
-
-
-
+        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop",
+        icon: "📡",
+        features: ["شبكات اتصالات متكاملة", "بنية تحتية رقمية", "شراكة مع STC و ITC"]
     },
 
-
-
-
     {
-        /**********************************************************************
-         * خدمة المقاولات المتخصصة
-         **********************************************************************/
-
         id: 2,
+        division: "contracting",
+        divisionAr: "فرع المقاولات",
+        divisionEn: "Contracting Branch",
 
-
-        titleAr:
-            "المقاولات المتخصصة",
-
-
-        titleEn:
-            "Specialized Contracting",
-
-
+        titleAr: "البنية التحتية للمشاريع السكنية",
+        titleEn: "Residential Infrastructure",
 
         descriptionAr:
-            "حلول مقاولات متخصصة تشمل الأعمال المدنية والمعمارية والتشطيبات.",
-
-
-
+            "تنفيذ أعمال البنية التحتية للمجمعات والمشاريع السكنية بما يضمن جودة التنفيذ واستدامة المشاريع.",
         descriptionEn:
-            "Specialized contracting solutions including civil, architectural and finishing works.",
+            "Implementation of infrastructure works for residential complexes and projects.",
 
-
-
-        image:
-            "/images/services/specialized.jpg"
-
-
-
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop",
+        icon: "🏗️",
+        features: ["مجمعات سكنية متكاملة", "شبكات خدمات أرضية", "استدامة وجودة تنفيذ"]
     },
 
-
-
-
-
     {
-        /**********************************************************************
-         * خدمة البنية التحتية
-         **********************************************************************/
-
-
         id: 3,
+        division: "contracting",
+        divisionAr: "فرع المقاولات",
+        divisionEn: "Contracting Branch",
 
-
-        titleAr:
-            "مشاريع البنية التحتية",
-
-
-        titleEn:
-            "Infrastructure Projects",
-
-
+        titleAr: "أعمال الحفر والخدمات الأرضية",
+        titleEn: "Excavation & Ground Services",
 
         descriptionAr:
-            "تنفيذ أعمال الطرق والشبكات والخدمات المرتبطة بالبنية التحتية.",
-
-
-
+            "تنفيذ أعمال الحفر للكهرباء والمياه والصرف الصحي وتصريف السيول، وتمديد شبكات الخدمات العامة.",
         descriptionEn:
-            "Implementation of roads, networks and infrastructure related works.",
+            "Execution of excavation works for electricity, water, sewage and flood drainage.",
 
-
-
-        image:
-            "/images/services/infrastructure.jpg"
-
-
-
+        image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop",
+        icon: "⚡",
+        features: ["حفر للكهرباء والمياه", "شبكات صرف صحي وسيول", "تمديدات الخدمات العامة"]
     },
 
-
-
-
-
-
     {
-        /**********************************************************************
-         * خدمة إدارة المشاريع
-         **********************************************************************/
-
-
         id: 4,
+        division: "contracting",
+        divisionAr: "فرع المقاولات",
+        divisionEn: "Contracting Branch",
 
-
-        titleAr:
-            "إدارة المشاريع",
-
-
-
-        titleEn:
-            "Project Management",
-
-
+        titleAr: "شبكات الألياف البصرية",
+        titleEn: "Fiber Optic Networks",
 
         descriptionAr:
-            "إدارة ومتابعة المشاريع لضمان الالتزام بالوقت والتكلفة والجودة.",
-
-
-
+            "تنفيذ مشاريع توصيل شبكات الألياف البصرية للمشاريع السكنية والتجارية، بالتعاون مع STC وشركات الاتصالات الرائدة.",
         descriptionEn:
-            "Professional project management ensuring time, cost and quality control.",
+            "Implementation of fiber optic network projects for residential and commercial developments.",
 
-
-
-        image:
-            "/images/services/project-management.jpg"
-
-
-
+        image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=600&h=400&fit=crop",
+        icon: "🌐",
+        features: ["توصيل الألياف للمنازل", "شبكات اتصال حديثة", "تقنيات الجيل الخامس"]
     },
 
-
-
-
-
+    // ====================================================================
+    // فرع التجارة والمبيعات
+    // ====================================================================
 
     {
-        /**********************************************************************
-         * خدمة التصميم والهندسة
-         **********************************************************************/
-
-
         id: 5,
+        division: "trade",
+        divisionAr: "فرع التجارة والمبيعات",
+        divisionEn: "Trade & Sales Branch",
 
-
-        titleAr:
-            "التصميم والحلول الهندسية",
-
-
-
-        titleEn:
-            "Engineering Solutions",
-
-
+        titleAr: "أجهزة الكمبيوتر واللابتوب",
+        titleEn: "Computers & Laptops",
 
         descriptionAr:
-            "تقديم حلول هندسية وتصاميم تلبي متطلبات المشاريع الحديثة.",
-
-
-
+            "توريد أجهزة كمبيوتر مكتبية ومحمولة من أشهر الماركات العالمية، مع ضمان الجودة ودعم فني متكامل.",
         descriptionEn:
-            "Engineering solutions and designs that meet modern project requirements.",
+            "Supply of desktop computers and laptops from leading global brands.",
 
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
+        icon: "💻",
+        features: ["أجهزة مكتبية ومحمولة", "ماركات عالمية معتمدة", "دعم فني وضمان"]
+    },
 
+    {
+        id: 6,
+        division: "trade",
+        divisionAr: "فرع التجارة والمبيعات",
+        divisionEn: "Trade & Sales Branch",
 
-        image:
-            "/images/services/engineering.jpg"
+        titleAr: "الطابعات ومستلزماتها",
+        titleEn: "Printers & Supplies",
 
+        descriptionAr:
+            "توريد الطابعات وأحبار الطباعة وقطع غيار الطابعات لمختلف القطاعات الحكومية والخاصة.",
+        descriptionEn:
+            "Supply of printers, ink, toner and printer spare parts.",
 
+        image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&h=400&fit=crop",
+        icon: "🖨️",
+        features: ["طابعات متعددة الاستخدامات", "أحبار وقطع غيار أصلية", "صيانة دورية"]
+    },
 
+    {
+        id: 7,
+        division: "trade",
+        divisionAr: "فرع التجارة والمبيعات",
+        divisionEn: "Trade & Sales Branch",
+
+        titleAr: "الأجهزة والمعدات المكتبية",
+        titleEn: "Office Equipment & Supplies",
+
+        descriptionAr:
+            "توريد جميع أنواع الأجهزة والمعدات المكتبية ومستلزمات العمل لتجهيز المكاتب والمنشآت.",
+        descriptionEn:
+            "Supply of all types of office equipment and supplies for facilities.",
+
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
+        icon: "📋",
+        features: ["تجهيز مكاتب متكامل", "مستلزمات عمل متنوعة", "أجهزة عرض واجتماعات"]
+    },
+
+    {
+        id: 8,
+        division: "trade",
+        divisionAr: "فرع التجارة والمبيعات",
+        divisionEn: "Trade & Sales Branch",
+
+        titleAr: "صيانة تقنية المعلومات",
+        titleEn: "IT Maintenance Services",
+
+        descriptionAr:
+            "تقديم خدمات صيانة شاملة لأجهزة تقنية المعلومات والبنية التحتية التقنية للمنشآت.",
+        descriptionEn:
+            "Comprehensive maintenance services for IT equipment and technical infrastructure.",
+
+        image: "https://images.unsplash.com/photo-1581092921461-7031e3f4dac6?w=600&h=400&fit=crop",
+        icon: "🔧",
+        features: ["صيانة شاملة للأجهزة", "دعم فني للشبكات", "استشارات تقنية"]
     }
 
-
-
 ];
-
-
-
-
-/******************************************************************************
- *
- * تصدير بيانات الخدمات
- *
- *****************************************************************************/
-
 
 export default services;

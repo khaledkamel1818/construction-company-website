@@ -1,551 +1,104 @@
-/******************************************************************************
- *
- * اسم الملف:
- * Contact.jsx
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * صفحة التواصل مع الشركة.
- *
- * تحتوي على:
- *
- * 1- بيانات الاتصال.
- * 2- نموذج طلب تواصل.
- * 3- مكان الخريطة.
- *
- *
- * =============================================================================
- * مصدر البيانات:
- * =============================================================================
- *
- * company.js
- *
- * يحتوي على بيانات الشركة.
- *
- *****************************************************************************/
-
-
-
-/******************************************************************************
- *
- * استيراد بيانات الشركة
- *
- *****************************************************************************/
-
-
 import company from "../data/company";
-
-
-
-
-/******************************************************************************
- *
- * استيراد عنوان القسم
- *
- *****************************************************************************/
-
-
 import SectionTitle from "../components/SectionTitle";
 
+function Contact() {
+    const language = localStorage.getItem("language") || "ar";
+    const direction = language === "ar" ? "rtl" : "ltr";
 
-
-
-
-/******************************************************************************
- *
- * إنشاء صفحة التواصل
- *
- *****************************************************************************/
-
-
-function Contact(){
-
-
-
-    /**************************************************************************
-     *
-     * اللغة الحالية
-     *
-     **************************************************************************/
-
-
-    const language =
-        localStorage.getItem("language") || "ar";
-
-
-
-
-
-    /**************************************************************************
-     *
-     * اتجاه الصفحة
-     *
-     **************************************************************************/
-
-
-    const direction =
-        language === "ar"
-        ?
-        "rtl"
-        :
-        "ltr";
-
-
-
-
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const name = formData.get("name");
+        const email = formData.get("email");
+        const phone = formData.get("phone");
+        const message = formData.get("message");
+        const whatsappMsg = encodeURIComponent(
+            `الاسم: ${name}\nالبريد: ${email}\nالجوال: ${phone}\nالرسالة: ${message}`
+        );
+        window.open(`https://wa.me/${company.whatsapp.replace(/[^0-9]/g, "")}?text=${whatsappMsg}`, "_blank");
+    };
 
     return (
-
-
-
-        <main
-
-            className="contact-page"
-
-            dir={direction}
-
-        >
-
-
-
-
-
-            {/**************************************************************
-             *
-             * عنوان الصفحة
-             *
-             **************************************************************/}
-
-
+        <main className="contact-page" dir={direction}>
 
             <section className="page-header">
-
-
-
                 <div className="container">
-
-
                     <SectionTitle
-
-
-
                         titleAr="تواصل معنا"
-
-
-
                         titleEn="Contact Us"
-
-
-
-
-                        descriptionAr=
-                        "يسعدنا استقبال استفساراتكم وطلبات المشاريع."
-
-
-
-
-                        descriptionEn=
-                        "We are pleased to receive your inquiries and project requests."
-
-
-
+                        descriptionAr={language === "ar" ? "يسعدنا استقبال استفساراتكم وطلبات المشاريع." : "We are pleased to receive your inquiries and project requests."}
+                        descriptionEn="We are pleased to receive your inquiries and project requests."
                     />
-
-
                 </div>
-
-
-
             </section>
-
-
-
-
-
-
-
-
-
-            {/**************************************************************
-             *
-             * محتوى التواصل
-             *
-             **************************************************************/}
-
-
 
             <section className="contact-section">
-
-
-
                 <div className="container contact-grid">
-
-
-
-
-
-                    {/**********************************************************
-                     *
-                     * بيانات الشركة
-                     *
-                     **********************************************************/}
-
-
-
                     <div className="contact-info">
+                        <h2>{language === "ar" ? "بيانات التواصل" : "Contact Information"}</h2>
 
+                        <div className="contact-item">
+                            <span className="contact-icon">📞</span>
+                            <div>
+                                <a href={`tel:${company.phone}`}>{company.phone}</a>
+                                <small>{language === "ar" ? "الهاتف الرئيسي" : "Main Phone"}</small>
+                            </div>
+                        </div>
 
+                        <div className="contact-item">
+                            <span className="contact-icon">📞</span>
+                            <div>
+                                <a href={`tel:${company.phone2}`}>{company.phone2}</a>
+                                <small>{language === "ar" ? "هاتف إضافي" : "Secondary Phone"}</small>
+                            </div>
+                        </div>
 
+                        <div className="contact-item">
+                            <span className="contact-icon">✉️</span>
+                            <div>
+                                <a href={`mailto:${company.email}`}>{company.email}</a>
+                                <small>{language === "ar" ? "البريد الإلكتروني" : "Email"}</small>
+                            </div>
+                        </div>
 
+                        <div className="contact-item">
+                            <span className="contact-icon">📍</span>
+                            <div>
+                                <span>{language === "ar" ? company.addressAr : company.addressEn}</span>
+                                <small>{language === "ar" ? "المكتب الرئيسي" : "Head Office"}</small>
+                            </div>
+                        </div>
 
-                        <h2>
+                        <div className="contact-item">
+                            <span className="contact-icon">📍</span>
+                            <div>
+                                <span>{language === "ar" ? company.branchAr : company.branchEn}</span>
+                                <small>{language === "ar" ? "فرع" : "Branch"}</small>
+                            </div>
+                        </div>
 
-
-                            {
-
-                                language === "ar"
-
-                                ?
-
-                                "بيانات التواصل"
-
-                                :
-
-                                "Contact Information"
-
-                            }
-
-
-                        </h2>
-
-
-
-
-
-
-                        <p>
-
-
-                            📞
-
-
-                            <a href={`tel:${company.phone}`}>
-
-                                {company.phone}
-
+                        <div className="contact-cta">
+                            <a href={`https://wa.me/${company.whatsapp.replace(/[^0-9]/g, "")}`} className="btn-primary" target="_blank" rel="noopener noreferrer">
+                                {language === "ar" ? "تواصل عبر واتساب" : "Contact via WhatsApp"}
                             </a>
-
-
-                        </p>
-
-
-
-
-
-
-
-                        <p>
-
-
-                            ✉
-
-
-                            <a href={`mailto:${company.email}`}>
-
-                                {company.email}
-
-                            </a>
-
-
-                        </p>
-
-
-
-
-
-
-
-
-                        <p>
-
-
-                            📍
-
-
-                            {
-
-                                language === "ar"
-
-                                ?
-
-                                company.addressAr
-
-                                :
-
-                                company.addressEn
-
-
-                            }
-
-
-                        </p>
-
-
-
-
-
+                        </div>
                     </div>
 
-
-
-
-
-
-
-
-
-                    {/**********************************************************
-                     *
-                     * نموذج التواصل
-                     *
-                     **********************************************************/}
-
-
-
-                    <form
-
-                        className="contact-form"
-
-
-                    >
-
-
-
-                        <input
-
-                            type="text"
-
-                            placeholder={
-
-                                language === "ar"
-
-                                ?
-
-                                "الاسم"
-
-                                :
-
-                                "Name"
-
-                            }
-
-                        />
-
-
-
-
-
-                        <input
-
-                            type="email"
-
-                            placeholder={
-
-                                language === "ar"
-
-                                ?
-
-                                "البريد الإلكتروني"
-
-                                :
-
-                                "Email"
-
-                            }
-
-                        />
-
-
-
-
-
-
-                        <input
-
-                            type="tel"
-
-                            placeholder={
-
-                                language === "ar"
-
-                                ?
-
-                                "رقم الجوال"
-
-                                :
-
-                                "Phone"
-
-                            }
-
-                        />
-
-
-
-
-
-
-
-                        <textarea
-
-                            rows="5"
-
-                            placeholder={
-
-                                language === "ar"
-
-                                ?
-
-                                "تفاصيل الطلب"
-
-                                :
-
-                                "Your Message"
-
-                            }
-
-                        />
-
-
-
-
-
-
-
-                        <button
-
-                            type="submit"
-
-                            className="btn-primary"
-
-                        >
-
-
-
-                            {
-
-                                language === "ar"
-
-                                ?
-
-                                "إرسال الطلب"
-
-                                :
-
-                                "Send Request"
-
-
-                            }
-
-
-
+                    <form className="contact-form" onSubmit={handleSubmit}>
+                        <h3>{language === "ar" ? "أرسل لنا رسالة" : "Send Us a Message"}</h3>
+                        <input type="text" name="name" placeholder={language === "ar" ? "الاسم" : "Name"} required />
+                        <input type="email" name="email" placeholder={language === "ar" ? "البريد الإلكتروني" : "Email"} required />
+                        <input type="tel" name="phone" placeholder={language === "ar" ? "رقم الجوال" : "Phone"} required />
+                        <textarea name="message" rows="5" placeholder={language === "ar" ? "تفاصيل الطلب" : "Your Message"} required></textarea>
+                        <button type="submit" className="btn-primary">
+                            {language === "ar" ? "إرسال عبر واتساب" : "Send via WhatsApp"}
                         </button>
-
-
-
-
-
                     </form>
-
-
-
-
-
                 </div>
-
-
-
             </section>
-
-
-
-
-
-
-
-
-
-            {/**************************************************************
-             *
-             * مكان الخريطة
-             *
-             * سيتم إضافة Google Map لاحقاً.
-             *
-             **************************************************************/}
-
-
-
-            <section className="map-section">
-
-
-
-                <div className="container">
-
-
-
-                    <div className="map-placeholder">
-
-
-
-                        {
-
-                            language === "ar"
-
-                            ?
-
-                            "موقع الشركة على الخريطة"
-
-                            :
-
-                            "Company Location Map"
-
-                        }
-
-
-
-                    </div>
-
-
-
-                </div>
-
-
-
-            </section>
-
-
-
-
-
 
         </main>
-
-
-
     );
-
 }
-
-
-
-
-/******************************************************************************
- *
- * تصدير الصفحة
- *
- *****************************************************************************/
-
 
 export default Contact;
