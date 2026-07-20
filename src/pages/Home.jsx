@@ -147,16 +147,7 @@ function Home() {
 
             <ClientsMarquee />
 
-            {/* Contact CTA */}
-            <section className="contact-section">
-                <div className="section-container">
-                    <h2>{language === "ar" ? "هل لديك مشروع جديد؟" : "Have a New Project?"}</h2>
-                    <p>{language === "ar" ? "تواصل معنا للحصول على استشارة وحل هندسي مناسب." : "Contact us for a consultation and the right engineering solution."}</p>
-                    <Link to="/contact" className="btn-primary">
-                        {language === "ar" ? "اطلب عرض سعر" : "Request a Quote"}
-                    </Link>
-                </div>
-            </section>
+            
 
         </div>
     );
