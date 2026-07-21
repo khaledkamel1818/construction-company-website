@@ -1,0 +1,15 @@
+# robots.txt لموقع شركة عالم الأوائل للتجارة والمقاولات
+# Alam Al-Awael Trading and Contracting Co.
+
+User-agent: *
+Allow: /
+
+# منع فهرسة الصفحات الداخلية للتطبيق (إن وجدت)
+Disallow: /_*
+Disallow: /api/
+
+# خريطة الموقع
+Sitemap: https://alam-alaweal.com.sa/sitemap.xml
+
+# Host
+Host: https://alam-alaweal.com.sa
