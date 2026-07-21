@@ -167,7 +167,7 @@ const company = {
      * الشركاء
      **************************************************************************/
 
-    partners: [
+    partnersAr: [
         "شركة الاتصالات السعودية (STC)",
         "شركة KEIR الدولية",
         "الشركة السعودية المتكاملة للاتصالات (ITC)",
@@ -176,6 +176,17 @@ const company = {
         "المدخل الأساسي للاتصالات وتقنية المعلومات",
         "INTELTIC",
         "شركة عبد الله أحمد العزاني للمقاولات"
+    ],
+
+    partnersEn: [
+        "Saudi Telecom Company (STC)",
+        "KEIR International",
+        "Saudi Integrated Telecommunications Company (ITC)",
+        "Dawiyat for Telecom & IT",
+        "Eastern Office for Trade, Contracting & Maintenance",
+        "Basic Entry for Telecom & IT",
+        "INTELTIC",
+        "Abdullah Ahmed Al-Azani Contracting Co."
     ]
 
 };

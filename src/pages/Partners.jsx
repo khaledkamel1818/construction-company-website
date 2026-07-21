@@ -37,7 +37,7 @@ function Partners() {
             <section className="partners-section">
                 <div className="container">
                     <div className="partners-grid">
-                        {company.partners.map((partner, index) => (
+                        {(language === "ar" ? company.partnersAr : company.partnersEn).map((partner, index) => (
                             <div className="partner-card" key={index}>
                                 <div className="partner-logo">
                                     <span className="partner-icon">🤝</span>

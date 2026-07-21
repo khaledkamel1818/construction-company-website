@@ -20,7 +20,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop",
         icon: "📡",
-        features: ["شبكات اتصالات متكاملة", "بنية تحتية رقمية", "شراكة مع STC و ITC"]
+        featuresAr: ["شبكات اتصالات متكاملة", "بنية تحتية رقمية", "شراكة مع STC و ITC"],
+        featuresEn: ["Integrated telecom networks", "Digital infrastructure", "Partnership with STC & ITC"]
     },
 
     {
@@ -39,7 +40,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop",
         icon: "🏗️",
-        features: ["مجمعات سكنية متكاملة", "شبكات خدمات أرضية", "استدامة وجودة تنفيذ"]
+        featuresAr: ["مجمعات سكنية متكاملة", "شبكات خدمات أرضية", "استدامة وجودة تنفيذ"],
+        featuresEn: ["Integrated residential complexes", "Ground service networks", "Sustainability & quality execution"]
     },
 
     {
@@ -58,7 +60,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop",
         icon: "⚡",
-        features: ["حفر للكهرباء والمياه", "شبكات صرف صحي وسيول", "تمديدات الخدمات العامة"]
+        featuresAr: ["حفر للكهرباء والمياه", "شبكات صرف صحي وسيول", "تمديدات الخدمات العامة"],
+        featuresEn: ["Excavation for electricity & water", "Sewage & drainage networks", "Public utilities extensions"]
     },
 
     {
@@ -77,7 +80,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=600&h=400&fit=crop",
         icon: "🌐",
-        features: ["توصيل الألياف للمنازل", "شبكات اتصال حديثة", "تقنيات الجيل الخامس"]
+        featuresAr: ["توصيل الألياف للمنازل", "شبكات اتصال حديثة", "تقنيات الجيل الخامس"],
+        featuresEn: ["Fiber to home", "Modern communication networks", "5G technologies"]
     },
 
     // ====================================================================
@@ -100,7 +104,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
         icon: "💻",
-        features: ["أجهزة مكتبية ومحمولة", "ماركات عالمية معتمدة", "دعم فني وضمان"]
+        featuresAr: ["أجهزة مكتبية ومحمولة", "ماركات عالمية معتمدة", "دعم فني وضمان"],
+        featuresEn: ["Desktop & mobile devices", "Certified global brands", "Technical support & warranty"]
     },
 
     {
@@ -119,7 +124,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&h=400&fit=crop",
         icon: "🖨️",
-        features: ["طابعات متعددة الاستخدامات", "أحبار وقطع غيار أصلية", "صيانة دورية"]
+        featuresAr: ["طابعات متعددة الاستخدامات", "أحبار وقطع غيار أصلية", "صيانة دورية"],
+        featuresEn: ["Multi-purpose printers", "Original ink & spare parts", "Periodic maintenance"]
     },
 
     {
@@ -138,7 +144,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
         icon: "📋",
-        features: ["تجهيز مكاتب متكامل", "مستلزمات عمل متنوعة", "أجهزة عرض واجتماعات"]
+        featuresAr: ["تجهيز مكاتب متكامل", "مستلزمات عمل متنوعة", "أجهزة عرض واجتماعات"],
+        featuresEn: ["Complete office setup", "Diverse work supplies", "Presentation & meeting devices"]
     },
 
     {
@@ -157,7 +164,8 @@ const services = [
 
         image: "https://images.unsplash.com/photo-1581092921461-7031e3f4dac6?w=600&h=400&fit=crop",
         icon: "🔧",
-        features: ["صيانة شاملة للأجهزة", "دعم فني للشبكات", "استشارات تقنية"]
+        featuresAr: ["صيانة شاملة للأجهزة", "دعم فني للشبكات", "استشارات تقنية"],
+        featuresEn: ["Comprehensive device maintenance", "Network technical support", "Technical consulting"]
     }
 
 ];

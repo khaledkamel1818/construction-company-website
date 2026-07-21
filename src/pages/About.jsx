@@ -164,7 +164,7 @@ function About() {
                             : "We are proud to work with leading national companies in telecom and infrastructure."}
                     </p>
                     <div className="partners-list">
-                        {company.partners.map((partner, index) => (
+                        {(language === "ar" ? company.partnersAr : company.partnersEn).map((partner, index) => (
                             <div className="partner-tag" key={index}>
                                 {partner}
                             </div>

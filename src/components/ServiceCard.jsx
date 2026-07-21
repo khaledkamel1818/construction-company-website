@@ -17,7 +17,7 @@ function ServiceCard({ service }) {
                 <h3>{language === "ar" ? service.titleAr : service.titleEn}</h3>
                 <p>{language === "ar" ? service.descriptionAr : service.descriptionEn}</p>
                 <ul className="service-features">
-                    {service.features.map((feature, index) => (
+                    {(language === "ar" ? service.featuresAr : service.featuresEn).map((feature, index) => (
                         <li key={index}>
                             <span className="feature-check">✓</span>
                             {feature}
