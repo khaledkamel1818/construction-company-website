@@ -39,12 +39,12 @@ function Home() {
                     <div className="about-content">
                         <p>
                             {language === "ar"
-                                ? "شركة عالم الأوائل للتجارة والمقاولات هي شركة سعودية تأسست عام 2013 في مدينة الرياض، متخصصة في تنفيذ مشاريع البنية التحتية والاتصالات والأعمال الهندسية داخل المملكة العربية السعودية."
+                                ? "شركة عالم الأوائل للتجارة والمقاولات هي شركة سعودية تأسست عام 2013 في مدينة القصيم، متخصصة في تنفيذ مشاريع البنية التحتية والاتصالات  داخل المملكة العربية السعودية."
                                 : "Alam Al-Awael Trading and Contracting Co. is a Saudi company established in 2013 in Riyadh, specialized in infrastructure projects, telecommunications and engineering works across Saudi Arabia."}
                         </p>
                         <p>
                             {language === "ar"
-                                ? "نمكلك خبرة متخصصة في تنفيذ أعمال شبكات الاتصالات، مشاريع البنية التحتية السكنية، أعمال الحفر للخدمات العامة، ومشاريع توصيل شبكات الألياف البصرية."
+                                ? "نمكلك خبرة متخصصة في تنفيذ أعمال شبكات الاتصالات، مشاريع البنية التحتية ، أعمال الحفر للخدمات العامة، ومشاريع توصيل شبكات الألياف البصرية."
                                 : "We have specialized expertise in telecom networks, residential infrastructure, public utility excavation, and fiber optic network projects."}
                         </p>
                         <p>
