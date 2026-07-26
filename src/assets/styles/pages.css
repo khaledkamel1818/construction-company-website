@@ -1317,6 +1317,381 @@
    Infrastructure Page Responsive
    ====================================================== */
 
+/* ======================================================
+   صفحة قطاع التاجير - Rental Page
+   ====================================================== */
+
+.rental-page{
+    min-height:100vh;
+}
+
+.rental-header{
+    background:linear-gradient(135deg,#0B2A4A,#1a3d66);
+    padding:80px 0;
+    text-align:center;
+    color:#fff;
+}
+
+.rental-header .section-title-wrapper h2{
+    color:#ffffff;
+}
+
+.rental-header .section-title-wrapper h2::after{
+    background:#E08A1E;
+}
+
+.rental-header .section-description{
+    color:#d0d7df;
+}
+
+/* Stats Bar */
+.rental-bar{
+    background:#ffffff;
+    padding:30px 0;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:85px;
+    z-index:50;
+}
+
+.rental-bar-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.rental-bar-item{
+    text-align:center;
+    padding:10px;
+    border-left:1px solid #eef0f2;
+}
+
+.rental-bar-item:last-child{
+    border-left:none;
+}
+
+[dir="ltr"] .rental-bar-item{
+    border-left:none;
+    border-right:1px solid #eef0f2;
+}
+
+[dir="ltr"] .rental-bar-item:last-child{
+    border-right:none;
+}
+
+/* Category Filter */
+.rental-filter-section{
+    padding:30px 0;
+    background:#f8f9fb;
+    border-bottom:1px solid #eef0f2;
+}
+
+.rental-categories{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+}
+
+.rental-cat-btn{
+    padding:10px 24px;
+    border:2px solid #e0e3e6;
+    border-radius:25px;
+    background:#ffffff;
+    color:#555;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all 0.3s ease;
+    font-family:inherit;
+}
+
+.rental-cat-btn:hover{
+    border-color:#E08A1E;
+    color:#E08A1E;
+}
+
+.rental-cat-btn.active{
+    background:#0B2A4A;
+    border-color:#0B2A4A;
+    color:#ffffff;
+}
+
+/* Equipment Grid */
+.rental-grid-section{
+    padding:60px 0;
+    background:#f8f9fb;
+}
+
+.rental-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.rental-card{
+    background:#ffffff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    transition:all 0.3s ease;
+    border:1px solid #eef0f2;
+    display:flex;
+    flex-direction:column;
+}
+
+.rental-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 40px rgba(0,0,0,0.12);
+    border-color:#E08A1E;
+}
+
+.rental-card-image{
+    position:relative;
+    height:200px;
+    background:#0B2A4A;
+    overflow:hidden;
+}
+
+.rental-card-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.5s ease;
+}
+
+.rental-card:hover .rental-card-image img{
+    transform:scale(1.08);
+}
+
+.rental-card-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(0deg, rgba(11,42,74,0.6) 0%, rgba(11,42,74,0.15) 50%, rgba(11,42,74,0.05) 100%);
+    pointer-events:none;
+}
+
+.rental-card-icon{
+    position:absolute;
+    bottom:12px;
+    left:12px;
+    font-size:32px;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+    opacity:0.9;
+}
+
+[dir="ltr"] .rental-card-icon{
+    left:auto;
+    right:12px;
+}
+
+.rental-brand-badge{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:#E08A1E;
+    color:#ffffff;
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:700;
+}
+
+[dir="ltr"] .rental-brand-badge{
+    right:auto;
+    left:12px;
+}
+
+.rental-card-body{
+    padding:20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.rental-card-title{
+    font-size:17px;
+    font-weight:800;
+    color:#0B2A4A;
+    margin-bottom:15px;
+    line-height:1.4;
+    min-height:44px;
+}
+
+.rental-card-title::after{display:none;}
+
+.rental-specs{
+    list-style:none;
+    padding:0;
+    margin-bottom:18px;
+    flex:1;
+}
+
+.rental-specs li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 0;
+    font-size:13px;
+    color:#555;
+    border-bottom:1px solid #f5f5f5;
+}
+
+.rental-specs li:last-child{
+    border-bottom:none;
+}
+
+.spec-bullet{
+    width:6px;
+    height:6px;
+    background:#0F6E3E;
+    border-radius:50%;
+    flex-shrink:0;
+}
+
+.rental-card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-top:15px;
+    border-top:2px solid #f0f0f0;
+    margin-top:auto;
+}
+
+.rental-category-tag{
+    background:#f0f4f8;
+    color:#0B2A4A;
+    padding:5px 12px;
+    border-radius:15px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.rental-rent-btn{
+    display:inline-block;
+    background:#0B2A4A;
+    color:#ffffff;
+    padding:8px 18px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    transition:all 0.3s ease;
+}
+
+.rental-rent-btn:hover{
+    background:#E08A1E;
+    color:#ffffff;
+    transform:translateY(-2px);
+}
+
+/* Banner */
+.rental-banner{
+    background:linear-gradient(135deg,#0B2A4A,#1a3d66);
+    padding:70px 0;
+    text-align:center;
+}
+
+.rental-banner-title{
+    font-size:32px;
+    font-weight:900;
+    color:#ffffff;
+    margin-bottom:15px;
+}
+
+.rental-banner-title::after{display:none;}
+
+.rental-banner-desc{
+    font-size:18px;
+    color:#d0d7df;
+    max-width:600px;
+    margin:0 auto 35px;
+    line-height:1.8;
+}
+
+.rental-banner-actions{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.rental-banner-btn{
+    display:inline-block;
+    background:linear-gradient(135deg,#E08A1E,#d47c12);
+    color:#ffffff;
+    padding:16px 45px;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    text-decoration:none;
+    transition:all 0.3s ease;
+    box-shadow:0 8px 25px rgba(224,138,30,0.3);
+}
+
+.rental-banner-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(224,138,30,0.4);
+    filter:brightness(1.1);
+    color:#ffffff;
+}
+
+.rental-banner-btn-secondary{
+    background:transparent;
+    border:2px solid rgba(255,255,255,0.3);
+    box-shadow:none;
+}
+
+.rental-banner-btn-secondary:hover{
+    background:rgba(255,255,255,0.1);
+    border-color:#E08A1E;
+    box-shadow:none;
+}
+
+/* Rental Page Responsive */
+@media(max-width:992px){
+    .rental-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .rental-header{
+        padding:60px 0;
+    }
+    .rental-bar{
+        position:static;
+    }
+    .rental-bar-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+    .rental-bar-item{
+        border-left:none;
+        border-bottom:1px solid #eef0f2;
+        padding:15px 10px;
+    }
+    .rental-bar-item:last-child{
+        border-bottom:none;
+    }
+    .rental-grid{
+        grid-template-columns:1fr;
+    }
+    .rental-banner-title{
+        font-size:26px;
+    }
+    .rental-banner-desc{
+        font-size:16px;
+    }
+    .rental-categories{
+        gap:8px;
+    }
+    .rental-cat-btn{
+        padding:8px 18px;
+        font-size:13px;
+    }
+}
+
 @media(max-width:992px){
     .infra-grid{
         grid-template-columns:1fr;

@@ -55,7 +55,7 @@ const navigation = [
                 id: "d3",
                 nameAr: "قطاع التاجير",
                 nameEn: "Rental Sector",
-                path: "/services#rental"
+                path: "/services/rental"
             }
         ]
     },
