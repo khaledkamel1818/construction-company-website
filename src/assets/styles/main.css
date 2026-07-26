@@ -219,6 +219,255 @@ section h2{
     width:100%;
 }
 
+/* ======================================================
+   القوائم المنسدلة - Dropdown Menu
+   ====================================================== */
+
+.nav-item{
+    position:relative;
+}
+
+.nav-link{
+    color:#ffffff;
+    font-size:16px;
+    font-weight:600;
+    position:relative;
+    transition:all 0.3s ease;
+    padding:8px 0;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+}
+
+.nav-link:hover{
+    color:#E08A1E;
+}
+
+/* زر القائمة المنسدلة */
+.dropdown-toggle{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:600;
+    color:#ffffff;
+    padding:8px 0;
+    transition:all 0.3s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    text-decoration:none;
+}
+
+.dropdown-toggle:hover{
+    color:#E08A1E;
+}
+
+/* سهم القائمة المنسدلة */
+.dropdown-arrow{
+    font-size:12px;
+    display:inline-block;
+    transition:transform 0.3s ease;
+}
+
+/* اظهار السهم للأعلى عند hover */
+.nav-item:hover .dropdown-arrow{
+    transform:rotate(180deg);
+}
+
+/* القائمة المنسدلة - تصميم متطور */
+.dropdown-menu{
+    position:absolute;
+    top:calc(100% + 12px);
+    right:-20px;
+    background:linear-gradient(135deg, #0B2A4A, #132f52);
+    min-width:280px;
+    border-radius:16px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.3), 0 5px 20px rgba(0,0,0,0.2);
+    padding:10px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(15px) scale(0.95);
+    transition:all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index:1000;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+/* السهم المثلث فوق القائمة */
+.dropdown-menu::before{
+    content:"";
+    position:absolute;
+    top:-8px;
+    right:35px;
+    width:16px;
+    height:16px;
+    background:#132f52;
+    transform:rotate(45deg);
+    border-radius:3px;
+    box-shadow:-3px -3px 8px rgba(0,0,0,0.1);
+}
+
+[dir="ltr"] .dropdown-menu{
+    right:auto;
+    left:-20px;
+}
+
+[dir="ltr"] .dropdown-menu::before{
+    right:auto;
+    left:35px;
+}
+
+/* اظهار القائمة عند تمرير الماوس */
+.nav-item:hover .dropdown-menu{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0) scale(1);
+}
+
+/* عناصر القائمة المنسدلة - تصميم محسن */
+.dropdown-item{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 18px;
+    color:#ffffff;
+    font-size:15px;
+    font-weight:500;
+    border-radius:12px;
+    transition:all 0.25s ease;
+    text-decoration:none;
+    position:relative;
+    overflow:hidden;
+}
+
+/* أيقونة كل عنصر */
+.dropdown-item::before{
+    content:"";
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    font-size:16px;
+    flex-shrink:0;
+    transition:all 0.3s ease;
+}
+
+/* أيقونات مختلفة لكل قطاع */
+.dropdown-item[href*="infrastructure"]::before{
+    content:"🏗️";
+    background:rgba(255,255,255,0.12);
+}
+
+.dropdown-item[href*="commercial"]::before{
+    content:"🏢";
+    background:rgba(224,138,30,0.2);
+}
+
+.dropdown-item[href*="rental"]::before{
+    content:"🔧";
+    background:rgba(15,110,62,0.2);
+}
+
+/* تأثير hover على العناصر */
+.dropdown-item:hover{
+    background:rgba(224,138,30,0.15);
+    color:#E08A1E;
+    transform:translateX(-5px);
+}
+
+[dir="ltr"] .dropdown-item:hover{
+    transform:translateX(5px);
+}
+
+/* تغيير لون الأيقونة عند hover */
+.dropdown-item:hover::before{
+    background:rgba(255,255,255,0.2);
+    transform:scale(1.1);
+}
+
+/* خط فاصل بين العناصر */
+.dropdown-item:not(:last-child){
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    margin-bottom:2px;
+}
+
+.dropdown-item:not(:last-child):hover{
+    border-bottom-color:rgba(224,138,30,0.2);
+}
+
+/* ======================================================
+   Mobile Dropdown - للهواتف
+   ====================================================== */
+
+@media (max-width:768px){
+    .has-dropdown{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .has-dropdown .dropdown-toggle{
+        width:100%;
+        justify-content:space-between;
+        padding:12px 0;
+    }
+
+    .dropdown-menu{
+        position:static;
+        background:rgba(255,255,255,0.05);
+        box-shadow:none;
+        border-radius:12px;
+        padding:8px;
+        margin-top:8px;
+        opacity:1;
+        visibility:visible;
+        transform:none;
+        display:none;
+        border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .dropdown-menu::before{
+        display:none;
+    }
+
+    .nav-item:hover .dropdown-menu{
+        display:block;
+    }
+
+    .dropdown-item{
+        color:#ffffff;
+        padding:12px 14px;
+        font-size:15px;
+        border-bottom:1px solid rgba(255,255,255,0.08);
+        border-radius:10px;
+    }
+
+    .dropdown-item::before{
+        width:32px;
+        height:32px;
+        background:rgba(255,255,255,0.1);
+    }
+
+    .dropdown-item:hover{
+        background:rgba(224,138,30,0.15);
+        color:#E08A1E;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .dropdown-item:not(:last-child){
+        border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .dropdown-item:last-child{
+        border-bottom:none;
+    }
+}
+
 .contact-button{
     background:#E08A1E;
     color:#fff;

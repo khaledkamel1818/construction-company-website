@@ -7,6 +7,8 @@ import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
+import Infrastructure from "./pages/Infrastructure";
+import Commercial from "./pages/Commercial";
 
 function App() {
     return (
@@ -16,6 +18,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
+                <Route path="/services/infrastructure" element={<Infrastructure />} />
+                <Route path="/services/commercial" element={<Commercial />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/partners" element={<Partners />} />
                 <Route path="/contact" element={<Contact />} />

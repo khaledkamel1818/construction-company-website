@@ -37,7 +37,27 @@ const navigation = [
         id: 3,
         nameAr: "خدماتنا",
         nameEn: "Our Services",
-        path: "/services"
+        path: "/services",
+        dropdown: [
+            {
+                id: "d1",
+                nameAr: "قطاع البنية التحتية",
+                nameEn: "Infrastructure Sector",
+                path: "/services/infrastructure"
+            },
+            {
+                id: "d2",
+                nameAr: "قطاع التجاري",
+                nameEn: "Commercial Sector",
+                path: "/services/commercial"
+            },
+            {
+                id: "d3",
+                nameAr: "قطاع التاجير",
+                nameEn: "Rental Sector",
+                path: "/services#rental"
+            }
+        ]
     },
     {
         id: 4,

@@ -985,3 +985,389 @@
         padding:70px 0;
     }
 }
+
+
+/*======================================================
+صفحة البنية التحتية - Infrastructure Page
+======================================================*/
+
+.infrastructure-page{
+    min-height:100vh;
+}
+
+/* Header */
+.infra-header{
+    background:linear-gradient(135deg, #0B2A4A, #1a3d66);
+    padding:80px 0;
+    text-align:center;
+    color:#ffffff;
+}
+
+.infra-icon-large{
+    font-size:64px;
+    display:block;
+    margin-bottom:20px;
+}
+
+.infra-heading{
+    font-size:42px;
+    font-weight:900;
+    margin-bottom:15px;
+    color:#ffffff;
+}
+
+.infra-heading::after{display:none;}
+
+.infra-subheading{
+    font-size:18px;
+    color:#d0d7df;
+    max-width:600px;
+    margin:0 auto;
+    line-height:1.8;
+}
+
+/* Stats Bar */
+.infra-bar{
+    background:#ffffff;
+    padding:30px 0;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    position:sticky;
+    top:85px;
+    z-index:50;
+}
+
+.infra-bar-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.infra-bar-item{
+    text-align:center;
+    padding:10px;
+    border-left:1px solid #eef0f2;
+}
+
+.infra-bar-item:last-child{
+    border-left:none;
+}
+
+[dir="ltr"] .infra-bar-item{
+    border-left:none;
+    border-right:1px solid #eef0f2;
+}
+
+[dir="ltr"] .infra-bar-item:last-child{
+    border-right:none;
+}
+
+.bar-number{
+    display:block;
+    font-size:28px;
+    font-weight:900;
+    color:#E08A1E;
+    margin-bottom:4px;
+}
+
+.bar-label{
+    display:block;
+    font-size:14px;
+    color:#666;
+    font-weight:600;
+}
+
+/* Services Grid */
+.infra-grid-section{
+    padding:80px 0;
+    background:#f8f9fb;
+}
+
+.infra-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.infra-grid-card{
+    background:#ffffff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    transition:all 0.3s ease;
+}
+
+.infra-grid-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 40px rgba(0,0,0,0.12);
+}
+
+.infra-grid-image{
+    position:relative;
+    height:200px;
+    overflow:hidden;
+}
+
+.infra-grid-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.4s ease;
+}
+
+.infra-grid-card:hover .infra-grid-image img{
+    transform:scale(1.05);
+}
+
+.infra-grid-icon{
+    position:absolute;
+    bottom:15px;
+    right:15px;
+    width:50px;
+    height:50px;
+    background:rgba(255,255,255,0.95);
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+[dir="ltr"] .infra-grid-icon{
+    right:auto;
+    left:15px;
+}
+
+.infra-grid-body{
+    padding:25px;
+}
+
+.infra-grid-title{
+    font-size:20px;
+    font-weight:800;
+    color:#0B2A4A;
+    margin-bottom:18px;
+    line-height:1.3;
+}
+
+.infra-grid-title::after{display:none;}
+
+.infra-grid-features{
+    list-style:none;
+    padding:0;
+    margin-bottom:20px;
+}
+
+.infra-grid-features li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 0;
+    font-size:14px;
+    color:#444;
+    border-bottom:1px solid #f5f5f5;
+}
+
+.infra-grid-features li:last-child{
+    border-bottom:none;
+}
+
+.feat-dot{
+    width:8px;
+    height:8px;
+    background:#0F6E3E;
+    border-radius:50%;
+    flex-shrink:0;
+}
+
+.infra-grid-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:#E08A1E;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    transition:all 0.3s ease;
+    padding-top:15px;
+    border-top:2px solid #f0f0f0;
+    width:100%;
+}
+
+.infra-grid-btn:hover{
+    color:#0B2A4A;
+    gap:12px;
+}
+
+.infra-grid-btn .btn-arrow{
+    font-size:16px;
+    transition:transform 0.3s ease;
+}
+
+.infra-grid-btn:hover .btn-arrow{
+    transform:translateX(-4px);
+}
+
+[dir="ltr"] .infra-grid-btn:hover .btn-arrow{
+    transform:translateX(4px);
+}
+
+/* Banner */
+.infra-banner{
+    background:linear-gradient(135deg, #0B2A4A, #1a3d66);
+    padding:70px 0;
+    text-align:center;
+}
+
+.infra-banner-title{
+    font-size:32px;
+    font-weight:900;
+    color:#ffffff;
+    margin-bottom:30px;
+}
+
+.infra-banner-title::after{display:none;}
+
+.infra-banner-btn{
+    display:inline-block;
+    background:linear-gradient(135deg, #E08A1E, #d47c12);
+    color:#ffffff;
+    padding:16px 45px;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:700;
+    text-decoration:none;
+    transition:all 0.3s ease;
+    box-shadow:0 8px 25px rgba(224,138,30,0.3);
+}
+
+.infra-banner-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(224,138,30,0.4);
+    filter:brightness(1.1);
+    color:#ffffff;
+}
+
+
+/* ======================================================
+   صفحة القطاع التجاري - Commercial Page
+   ====================================================== */
+
+.commercial-page{min-height:100vh;}
+.comm-header{
+    background:linear-gradient(135deg,#0B2A4A,#1a3d66);
+    padding:80px 0;text-align:center;color:#fff;
+}
+.comm-icon-large{font-size:64px;display:block;margin-bottom:20px;}
+.comm-heading{font-size:42px;font-weight:900;margin-bottom:15px;color:#fff;}
+.comm-heading::after{display:none;}
+.comm-subheading{font-size:18px;color:#d0d7df;max-width:600px;margin:0 auto;line-height:1.8;}
+
+.comm-section{padding:70px 0;background:#fff;}
+.comm-section:nth-child(even){background:#f8f9fb;}
+.comm-section-head{display:flex;align-items:center;gap:15px;margin-bottom:40px;}
+.comm-section-icon{font-size:36px;width:60px;height:60px;background:#f0f4f8;border-radius:16px;display:flex;align-items:center;justify-content:center;}
+.comm-section-title{font-size:28px;font-weight:800;color:#0B2A4A;}
+.comm-section-title::after{display:none;}
+
+.comm-products{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+.comm-product{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:all .3s ease;border:1px solid #eef0f2;}
+.comm-product:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.12);border-color:#E08A1E;}
+.comm-product-img{position:relative;height:200px;overflow:hidden;background:#f8f9fb;}
+.comm-product-img img{width:100%;height:100%;object-fit:contain;padding:20px;transition:transform .4s ease;}
+.comm-product:hover .comm-product-img img{transform:scale(1.08);}
+.comm-badge{position:absolute;top:12px;right:12px;background:#E08A1E;color:#fff;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;}
+[dir="ltr"] .comm-badge{right:auto;left:12px;}
+.comm-product-info{padding:20px;}
+.comm-product-name{font-size:16px;font-weight:700;color:#0B2A4A;margin-bottom:15px;line-height:1.3;min-height:40px;}
+.comm-specs{list-style:none;padding:0;margin-bottom:18px;}
+.comm-specs li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:#555;border-bottom:1px solid #f5f5f5;}
+.comm-specs li:last-child{border-bottom:none;}
+.spec-dot{width:6px;height:6px;background:#0F6E3E;border-radius:50%;flex-shrink:0;}
+.comm-order-btn{display:block;text-align:center;background:#0B2A4A;color:#fff;padding:10px 20px;border-radius:25px;font-size:14px;font-weight:700;text-decoration:none;transition:all .3s ease;margin-top:15px;}
+.comm-order-btn:hover{background:#E08A1E;color:#fff;transform:translateY(-2px);}
+
+.comm-brands{padding:60px 0;background:#f8f9fb;text-align:center;}
+.comm-brands-title{font-size:28px;font-weight:800;color:#0B2A4A;margin-bottom:35px;}
+.comm-brands-title::after{display:none;}
+.comm-brands-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.comm-brand-item{background:#fff;padding:15px 35px;border-radius:12px;font-size:18px;font-weight:700;color:#0B2A4A;box-shadow:0 4px 15px rgba(0,0,0,.06);border:1px solid #eef0f2;transition:all .3s ease;}
+.comm-brand-item:hover{border-color:#E08A1E;transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.1);}
+
+.comm-banner{background:linear-gradient(135deg,#0B2A4A,#1a3d66);padding:70px 0;text-align:center;}
+.comm-banner-title{font-size:32px;font-weight:900;color:#fff;margin-bottom:30px;}
+.comm-banner-title::after{display:none;}
+.comm-banner-btn{display:inline-block;background:linear-gradient(135deg,#E08A1E,#d47c12);color:#fff;padding:16px 45px;border-radius:50px;font-size:16px;font-weight:700;text-decoration:none;transition:all .3s ease;box-shadow:0 8px 25px rgba(224,138,30,.3);}
+.comm-banner-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(224,138,30,.4);filter:brightness(1.1);color:#fff;}
+
+@media(max-width:992px){.comm-products{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+    .comm-header{padding:60px 0;}
+    .comm-heading{font-size:28px;}
+    .comm-subheading{font-size:16px;}
+    .comm-products{grid-template-columns:1fr;}
+    .comm-section-title{font-size:22px;}
+    .comm-banner-title{font-size:26px;}
+    .comm-brands-grid{gap:12px;}
+    .comm-brand-item{padding:12px 25px;font-size:15px;}
+}
+
+
+/* ======================================================
+   Infrastructure Page Responsive
+   ====================================================== */
+
+@media(max-width:992px){
+    .infra-grid{
+        grid-template-columns:1fr;
+    }
+
+    .infra-heading{
+        font-size:32px;
+    }
+}
+
+@media(max-width:768px){
+    .infra-header{
+        padding:60px 0;
+    }
+
+    .infra-heading{
+        font-size:28px;
+    }
+
+    .infra-subheading{
+        font-size:16px;
+    }
+
+    .infra-bar{
+        position:static;
+    }
+
+    .infra-bar-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .infra-bar-item{
+        border-left:none;
+        border-bottom:1px solid #eef0f2;
+        padding:15px 10px;
+    }
+
+    .infra-bar-item:last-child{
+        border-bottom:none;
+    }
+
+    .bar-number{
+        font-size:24px;
+    }
+
+    .infra-grid-section{
+        padding:60px 0;
+    }
+
+    .infra-banner-title{
+        font-size:26px;
+    }
+}

@@ -25,6 +25,10 @@ function Navbar() {
         return () => document.removeEventListener('click', handleClickOutside);
     }, [mobileMenu]);
 
+    const handleNavClick = () => {
+        setMobileMenu(false);
+    };
+
     return (
         <header className="main-header" dir={direction}>
             <div className="header-container">
@@ -51,13 +55,38 @@ function Navbar() {
 
                 <nav className={`navigation ${mobileMenu ? 'active' : ''}`}>
                     {navigation.map((item) => (
-                        <Link 
-                            key={item.id} 
-                            to={item.path}
-                            onClick={() => setMobileMenu(false)}
-                        >
-                            {language === "ar" ? item.nameAr : item.nameEn}
-                        </Link>
+                        item.dropdown ? (
+                            <div key={item.id} className="nav-item has-dropdown">
+                                <Link
+                                    to={item.path}
+                                    className="nav-link dropdown-toggle"
+                                >
+                                    {language === "ar" ? item.nameAr : item.nameEn}
+                                    <span className="dropdown-arrow">&#9662;</span>
+                                </Link>
+                                <div className="dropdown-menu">
+                                    {item.dropdown.map((sub) => (
+                                        <Link
+                                            key={sub.id}
+                                            to={sub.path}
+                                            className="dropdown-item"
+                                            onClick={handleNavClick}
+                                        >
+                                            {language === "ar" ? sub.nameAr : sub.nameEn}
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        ) : (
+                            <Link
+                                key={item.id}
+                                to={item.path}
+                                className="nav-link"
+                                onClick={handleNavClick}
+                            >
+                                {language === "ar" ? item.nameAr : item.nameEn}
+                            </Link>
+                        )
                     ))}
                 </nav>
 
