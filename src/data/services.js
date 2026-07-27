@@ -18,7 +18,7 @@ const services = [
         descriptionEn:
             "Execution of telecommunications network and infrastructure projects for government and private sectors.",
 
-        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop",
+        image: "/images/projects/infra-telecom-v2.png",
         icon: "📡",
         featuresAr: ["شبكات اتصالات متكاملة", "بنية تحتية رقمية", "شراكة مع STC و ITC"],
         featuresEn: ["Integrated telecom networks", "Digital infrastructure", "Partnership with STC & ITC"]
@@ -38,7 +38,7 @@ const services = [
         descriptionEn:
             "Implementation of infrastructure works for residential complexes and projects.",
 
-        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop",
+        image: "/images/projects/infra-residential-v2.png",
         icon: "🏗️",
         featuresAr: ["مجمعات سكنية متكاملة", "شبكات خدمات أرضية", "استدامة وجودة تنفيذ"],
         featuresEn: ["Integrated residential complexes", "Ground service networks", "Sustainability & quality execution"]
@@ -58,7 +58,7 @@ const services = [
         descriptionEn:
             "Execution of excavation works for electricity, water, sewage and flood drainage.",
 
-        image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop",
+        image: "/images/projects/hero-earthworks.png",
         icon: "⚡",
         featuresAr: ["حفر للكهرباء والمياه", "شبكات صرف صحي وسيول", "تمديدات الخدمات العامة"],
         featuresEn: ["Excavation for electricity & water", "Sewage & drainage networks", "Public utilities extensions"]
@@ -78,7 +78,7 @@ const services = [
         descriptionEn:
             "Implementation of fiber optic network projects for residential and commercial developments.",
 
-        image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=600&h=400&fit=crop",
+        image: "/images/projects/infra-fiber-v2.png",
         icon: "🌐",
         featuresAr: ["توصيل الألياف للمنازل", "شبكات اتصال حديثة", "تقنيات الجيل الخامس"],
         featuresEn: ["Fiber to home", "Modern communication networks", "5G technologies"]

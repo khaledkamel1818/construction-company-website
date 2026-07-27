@@ -18,7 +18,7 @@ const projects = [
         descriptionEn:
             "Implementation of integrated telecom networks in North Riyadh as part of the city's digital infrastructure development project.",
 
-        image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop"
+        image: "/images/projects/infra-telecom-v2.png"
     },
 
     {
@@ -39,7 +39,7 @@ const projects = [
         descriptionEn:
             "Construction and finishing works for an integrated residential complex according to highest quality and safety standards.",
 
-        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop"
+        image: "/images/projects/infra-residential-v2.png"
     },
 
     {
@@ -60,7 +60,7 @@ const projects = [
         descriptionEn:
             "Fiber optic network connection for over 5,000 residential units in Jeddah in collaboration with STC.",
 
-        image: "https://images.unsplash.com/photo-1563770660941-20978e870e26?w=600&h=400&fit=crop"
+        image: "/images/projects/infra-fiber-v2.png"
     },
 
     {
@@ -81,7 +81,7 @@ const projects = [
         descriptionEn:
             "Excavation and extension of electricity, water and sewage networks for the King Abdullah City development project.",
 
-        image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop"
+        image: "/images/projects/hero-earthworks.png"
     },
 
     {
@@ -102,7 +102,7 @@ const projects = [
         descriptionEn:
             "Annual maintenance contracts for government facilities including electrical, mechanical and general maintenance works.",
 
-        image: "https://images.unsplash.com/photo-1574359411659-15573a27fd0c?w=600&h=400&fit=crop"
+        image: "/images/projects/hero.png"
     },
 
     {
@@ -123,7 +123,7 @@ const projects = [
         descriptionEn:
             "Participation in the STC telecom network expansion project in the central region of the Kingdom.",
 
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&h=400&fit=crop"
+        image: "/images/projects/hero-telecom.png"
     }
 
 ];

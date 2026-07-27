@@ -53,7 +53,7 @@ const navigation = [
             },
             {
                 id: "d3",
-                nameAr: "قطاع التاجير",
+                nameAr: "قطاع التأجير",
                 nameEn: "Rental Sector",
                 path: "/services/rental"
             }

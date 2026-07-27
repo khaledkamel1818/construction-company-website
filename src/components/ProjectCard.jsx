@@ -1,14 +1,21 @@
-function ProjectCard({ project }) {
+import { FiCheckCircle, FiMapPin } from "react-icons/fi";
+
+function ProjectCard({ project, featured = false }) {
     const language = localStorage.getItem("language") || "ar";
-    const title = language === "ar" ? project.titleAr : project.titleEn;
-    const category = language === "ar" ? project.categoryAr : project.categoryEn;
-    const description = language === "ar" ? project.descriptionAr : project.descriptionEn;
-    const location = language === "ar" ? project.locationAr : project.locationEn;
+    const isArabic = language === "ar";
+    const title = isArabic ? project.titleAr : project.titleEn;
+    const category = isArabic ? project.categoryAr : project.categoryEn;
+    const description = isArabic ? project.descriptionAr : project.descriptionEn;
+    const location = isArabic ? project.locationAr : project.locationEn;
 
     return (
-        <article className="project-card">
+        <article className={`project-card${featured ? " project-card-featured" : ""}`}>
             <div className="project-image">
-                <img src={project.image} alt={title} loading="lazy" />
+                <img
+                    src={project.image}
+                    alt={title}
+                    loading={featured ? "eager" : "lazy"}
+                />
                 <div className="project-image-overlay">
                     <span className="project-category">{category}</span>
                     <span className="project-year">{project.year}</span>
@@ -16,15 +23,21 @@ function ProjectCard({ project }) {
             </div>
 
             <div className="project-content">
+                {featured && (
+                    <span className="project-featured-label">
+                        {isArabic ? "مشروع بارز" : "Featured Project"}
+                    </span>
+                )}
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <div className="project-footer">
                     <div className="project-location">
-                        <span className="project-location-marker" aria-hidden="true"></span>
+                        <FiMapPin aria-hidden="true" />
                         <span>{location}</span>
                     </div>
                     <span className="project-status">
-                        {language === "ar" ? "مشروع منفذ" : "Delivered"}
+                        <FiCheckCircle aria-hidden="true" />
+                        {isArabic ? "مشروع منفذ" : "Delivered"}
                     </span>
                 </div>
             </div>

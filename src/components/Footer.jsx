@@ -19,6 +19,7 @@
 
 
 import { Link } from "react-router-dom";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import company from "../data/company";
 
 
@@ -41,66 +42,80 @@ function Footer() {
     
     // استرجاع اللغة المحفوظة أو استخدام العربية كافتراضية
     const language = localStorage.getItem("language") || "ar";
+    const isArabic = language === "ar";
+    const direction = isArabic ? "rtl" : "ltr";
+    const companyName = isArabic ? company.nameAr : company.nameEn;
+    const phoneHref = (phone) => `tel:${phone.replace(/\s+/g, "")}`;
 
     return (
-        <footer className="main-footer">
+        <footer className="main-footer" dir={direction}>
             <div className="footer-content">
                 {/* معلومات عن الشركة */}
                 <div className="footer-about">
                     <img
                         src="/images/clients/logo.png"
-                        alt={language === "ar" ? company.nameAr : company.nameEn}
+                        alt={companyName}
                         className="footer-logo"
                     />
-                    <h3>
-                        {language === "ar" ? "شركة عالم الأوائل للتجارة والمقاولات" : "Alam Al-Awael Trading and Contracting Co."}
-                    </h3>
+                    <h3>{companyName}</h3>
                     <p>
-                        {language === "ar"
+                        {isArabic
                             ? "شركة سعودية تأسست عام 2013، متخصصة في أعمال المقاولات العامة، والبنية التحتية، وشبكات الاتصالات والألياف الضوئية، إضافة إلى حلول التجارة وتقنية المعلومات، وفق أعلى معايير الجودة وبما يتوافق مع مستهدفات رؤية المملكة 2030."
-                            : "A Saudi company established in 2013, specialized in general contracting, infrastructure, telecommunications and fiber optic networks, in addition to trade and IT solutions, according to the highest quality standards and in line with Saudi Vision 2030."}
+                            : "A Saudi company established in 2013, specializing in general contracting, infrastructure, telecommunications and fiber-optic networks, as well as trading and IT solutions. We deliver to high quality standards in support of Saudi Vision 2030."}
                     </p>
                 </div>
 
                 {/* الروابط السريعة */}
                 <div className="footer-links">
                     <h3>
-                        {language === "ar" ? "روابط سريعة" : "Quick Links"}
+                        {isArabic ? "روابط سريعة" : "Quick Links"}
                     </h3>
                     <ul>
-                        <li><Link to="/">{language === "ar" ? "الرئيسية" : "Home"}</Link></li>
-                        <li><Link to="/about">{language === "ar" ? "من نحن" : "About Us"}</Link></li>
-                        <li><Link to="/services">{language === "ar" ? "خدماتنا" : "Our Services"}</Link></li>
-                        <li><Link to="/projects">{language === "ar" ? "مشاريعنا" : "Projects"}</Link></li>
-                        <li><Link to="/contact">{language === "ar" ? "تواصل معنا" : "Contact Us"}</Link></li>
+                        <li><Link to="/">{isArabic ? "الرئيسية" : "Home"}</Link></li>
+                        <li><Link to="/about">{isArabic ? "من نحن" : "About Us"}</Link></li>
+                        <li><Link to="/services">{isArabic ? "خدماتنا" : "Our Services"}</Link></li>
+                        <li><Link to="/projects">{isArabic ? "مشاريعنا" : "Projects"}</Link></li>
+                        <li><Link to="/contact">{isArabic ? "تواصل معنا" : "Contact Us"}</Link></li>
                     </ul>
                 </div>
 
                 {/* معلومات الاتصال */}
                 <div className="footer-contact">
                     <h3>
-                        {language === "ar" ? "تواصل معنا" : "Contact Us"}
+                        {isArabic ? "تواصل معنا" : "Contact Us"}
                     </h3>
-                    <p>
-                        📍 {language === "ar" ? company.addressAr : company.addressEn}
+                    <p className="footer-contact-line">
+                        <FiMapPin aria-hidden="true" />
+                        <span>{isArabic ? company.addressAr : company.addressEn}</span>
                     </p>
-                    <p>
-                        📞
-                        <span className="phone-number">
+                    <p className="footer-contact-line">
+                        <FiPhone aria-hidden="true" />
+                        <a
+                            className="footer-contact-value phone-number"
+                            href={phoneHref(company.phone)}
+                            aria-label={`${isArabic ? "اتصل على" : "Call"} ${company.phone}`}
+                        >
                             {company.phone}
-                        </span>
+                        </a>
                     </p>
-                    <p>
-                        📞
-                        <span className="phone-number">
+                    <p className="footer-contact-line">
+                        <FiPhone aria-hidden="true" />
+                        <a
+                            className="footer-contact-value phone-number"
+                            href={phoneHref(company.phone2)}
+                            aria-label={`${isArabic ? "اتصل على" : "Call"} ${company.phone2}`}
+                        >
                             {company.phone2}
-                        </span>
+                        </a>
                     </p>
-                    <p>
-                        ✉️
-                        <span className="email-address">
+                    <p className="footer-contact-line">
+                        <FiMail aria-hidden="true" />
+                        <a
+                            className="footer-contact-value email-address"
+                            href={`mailto:${company.email}`}
+                        >
                             {company.email}
-                        </span>
+                        </a>
                     </p>
                 </div>
             </div>
@@ -108,7 +123,7 @@ function Footer() {
             {/* حقوق النشر */}
             <div className="footer-bottom">
                 <p>
-                    © {currentYear} {company.nameAr}. {language === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}
+                    © {currentYear} {companyName}. {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
                 </p>
             </div>
         </footer>

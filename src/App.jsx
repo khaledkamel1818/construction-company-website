@@ -11,10 +11,12 @@ import Infrastructure from "./pages/Infrastructure";
 import Commercial from "./pages/Commercial";
 import CommercialCategory from "./pages/CommercialCategory";
 import Rental from "./pages/Rental";
+import SiteInteractions from "./components/SiteInteractions";
 
 function App() {
     return (
         <BrowserRouter>
+            <SiteInteractions />
             <Navbar />
             <Routes>
                 <Route path="/" element={<Home />} />
