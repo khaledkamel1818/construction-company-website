@@ -1,10 +1,12 @@
 import { useState } from "react";
 import equipment from "../data/equipment";
-import SectionTitle from "../components/SectionTitle";
+import company from "../data/company";
 
 function Rental() {
     const language = localStorage.getItem("language") || "ar";
     const direction = language === "ar" ? "rtl" : "ltr";
+    const t = (ar, en) => language === "ar" ? ar : en;
+    const phoneLink = company.phone.replace(/\s/g, "");
     const [activeCategory, setActiveCategory] = useState("all");
 
     // Get unique categories
@@ -27,54 +29,36 @@ function Rental() {
 
     return (
         <main className="rental-page" dir={direction}>
-            {/* Page Header */}
-            <section className="rental-header">
-                <div className="container">
-                    <SectionTitle
-                        titleAr="قطاع التاجير"
-                        titleEn="Rental Sector"
-                        descriptionAr="نقدم أسطولاً متكاملاً من المعدات الثقيلة للإيجار بأسعار تنافسية مع خدمة صيانة متميزة، لتلبية احتياجات مشاريعكم في مختلف المجالات."
-                        descriptionEn="We offer a comprehensive fleet of heavy equipment for rent at competitive prices with excellent maintenance service to meet your project needs."
-                    />
+            <section className="rental-hero">
+                <div className="rental-hero-media" aria-hidden="true">
+                    <img src="/images/rental/dyna-cargo.jpeg" alt="" />
+                    <img src="/images/rental/backhoe-loader.jpeg" alt="" />
+                    <img src="/images/rental/road-roller.jpeg" alt="" />
                 </div>
-            </section>
+                <div className="rental-hero-overlay"></div>
+                <div className="container rental-hero-content">
+                    <span className="rental-hero-eyebrow">
+                        {t("عالم الأوائل للخدمات اللوجستية", "Alam Al-Awael Logistics")}
+                    </span>
+                    <h1>{t("قطاع التأجير", "Rental Sector")}</h1>
+                    <p>{t(
+                        "معدات متاحة للإيجار الشهري داخل منطقة الرياض، بالمقاسات والأسعار الموضحة.",
+                        "Equipment available for monthly rental within Riyadh, with listed sizes and prices."
+                    )}</p>
+                    <a href="#rental-equipment" className="rental-hero-action">
+                        {t("استعرض المعدات", "View equipment")}
+                    </a>
 
-            {/* Stats Bar */}
-            <section className="rental-bar">
-                <div className="container">
-                    <div className="rental-bar-grid">
-                        <div className="rental-bar-item">
-                            <span className="bar-number">{equipment.length}</span>
-                            <span className="bar-label">
-                                {language === "ar" ? "معدة للإيجار" : "Equipment for Rent"}
-                            </span>
-                        </div>
-                        <div className="rental-bar-item">
-                            <span className="bar-number">{
-                                equipment.filter((e) => e.brand === "CAT").length
-                            }</span>
-                            <span className="bar-label">
-                                {language === "ar" ? "معدات كاتربيلر" : "CAT Equipment"}
-                            </span>
-                        </div>
-                        <div className="rental-bar-item">
-                            <span className="bar-number">{categories.length - 1}</span>
-                            <span className="bar-label">
-                                {language === "ar" ? "فئات متنوعة" : "Different Categories"}
-                            </span>
-                        </div>
-                        <div className="rental-bar-item">
-                            <span className="bar-number">24/7</span>
-                            <span className="bar-label">
-                                {language === "ar" ? "خدمة ودعم" : "Support & Service"}
-                            </span>
-                        </div>
+                    <div className="rental-hero-facts">
+                        <div><strong>{equipment.length}</strong><span>{t("معدة متاحة", "Available units")}</span></div>
+                        <div><strong>{categories.length - 1}</strong><span>{t("فئات معدات", "Equipment categories")}</span></div>
+                        <div><strong>{t("شهري", "Monthly")}</strong><span>{t("نظام الإيجار", "Rental term")}</span></div>
                     </div>
                 </div>
             </section>
 
             {/* Category Filter */}
-            <section className="rental-filter-section">
+            <section className="rental-filter-section" id="rental-equipment">
                 <div className="container">
                     <div className="rental-categories">
                         {categories.map((cat) => (
@@ -96,11 +80,10 @@ function Rental() {
                     <div className="rental-grid">
                         {filteredEquipment.map((item) => (
                             <div key={item.id} className="rental-card">
-                                <div className="rental-card-image">
+                                <div className={`rental-card-image ${item.monthlyPriceAr ? "rental-card-image-contained" : ""}`}>
                                     <img src={item.image} alt={language === "ar" ? item.nameAr : item.nameEn} loading="lazy" />
                                     <div className="rental-card-overlay"></div>
-                                    <div className="rental-card-icon">{item.icon}</div>
-                                    <span className="rental-brand-badge">{item.brand} {item.model}</span>
+                                    <span className="rental-brand-badge">{item.model}</span>
                                 </div>
                                 <div className="rental-card-body">
                                     <h3 className="rental-card-title">
@@ -116,12 +99,18 @@ function Rental() {
                                             )
                                         )}
                                     </ul>
+                                    {item.monthlyPriceAr && (
+                                        <div className="rental-price">
+                                            <span>{t("الإيجار الشهري", "Monthly rental")}</span>
+                                            <strong>{t(item.monthlyPriceAr, item.monthlyPriceEn)}</strong>
+                                        </div>
+                                    )}
                                     <div className="rental-card-footer">
                                         <span className="rental-category-tag">
                                             {language === "ar" ? item.categoryAr : item.categoryEn}
                                         </span>
                                         <a
-                                            href={`tel:+966500000000`}
+                                            href={`tel:${phoneLink}`}
                                             className="rental-rent-btn"
                                         >
                                             {language === "ar" ? "اطلب الإيجار" : "Request Rental"}
@@ -134,27 +123,18 @@ function Rental() {
                 </div>
             </section>
 
-            {/* Call to Action Banner */}
-            <section className="rental-banner">
-                <div className="container">
-                    <h2 className="rental-banner-title">
-                        {language === "ar"
-                            ? "هل تبحث عن معدة معينة؟"
-                            : "Looking for a specific equipment?"}
-                    </h2>
-                    <p className="rental-banner-desc">
-                        {language === "ar"
-                            ? "تواصل معنا وسنوفر لك أفضل الحلول المناسبة لمشروعك"
-                            : "Contact us and we will provide the best solutions for your project"}
-                    </p>
-                    <div className="rental-banner-actions">
-                        <a href="/contact" className="rental-banner-btn">
-                            {language === "ar" ? "اتصل بنا" : "Contact Us"}
-                        </a>
-                        <a href="tel:+966500000000" className="rental-banner-btn rental-banner-btn-secondary">
-                            {language === "ar" ? "اتصل الآن" : "Call Now"}
-                        </a>
+            <section className="rental-terms">
+                <div className="container rental-terms-grid">
+                    <div className="rental-terms-heading">
+                        <span>{t("عرض الإيجار الشهري", "Monthly rental offer")}</span>
+                        <h2>{t("ملاحظات", "Notes")}</h2>
                     </div>
+                    <ul>
+                        <li>{t("الأسعار داخل منطقة الرياض فقط.", "Prices apply within the Riyadh region only.")}</li>
+                        <li>{t("الأسعار لا تشمل ضريبة القيمة المضافة.", "Prices exclude value-added tax.")}</li>
+                        <li>{t("الأسعار تشمل السكن والديزل والإعاشة.", "Prices include accommodation, diesel and meals.")}</li>
+                        <li>{t("الأسعار لا تشمل شهادة TUV.", "Prices exclude TUV certification.")}</li>
+                    </ul>
                 </div>
             </section>
         </main>
