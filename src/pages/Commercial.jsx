@@ -1,97 +1,111 @@
 import { Link } from "react-router-dom";
+import ClientsMarquee from "../components/ClientsMarquee";
+import services from "../data/services";
+import { commercialCategories } from "../data/commercialCatalog";
 
-const sections = [
-    {
-        id: "printers", icon: "🖨️",
-        titleAr: "الطابعات", titleEn: "Printers",
-        products: [
-            { name: "HP LaserJet Pro M404dn", image: "https://placehold.co/400x300/0B2A4A/white?text=HP+Printer", badge: "الأكثر مبيعاً", specs: ["سرعة: 38 صفحة/دقيقة", "دقة: 1200×1200 dpi", "اتصال USB وشبكة", "طباعة مزدوجة"], specsEn: ["Speed: 38 ppm", "Resolution: 1200×1200", "USB & Network", "Auto Duplex"] },
-            { name: "Canon imageCLASS LBP226dw", image: "https://placehold.co/400x300/1a3d66/white?text=Canon+Printer", badge: "جديد", specs: ["سرعة: 28 صفحة/دقيقة", "وايرلس WiFi", "طباعة من الجوال", "شاشة LCD"], specsEn: ["Speed: 28 ppm", "Wireless WiFi", "Mobile Print", "LCD Display"] },
-            { name: "Epson EcoTank L3250", image: "https://placehold.co/400x300/0F6E3E/white?text=Epson+Printer", badge: "اقتصادي", specs: ["نظام خزانات حبر", "طباعة 4,500 صفحة", "سكانر وكوبر", "وايرلس مدمج"], specsEn: ["Ink Tank", "4,500 pages", "Scanner/Copier", "Built-in WiFi"] }
-        ]
-    },
-    {
-        id: "copiers", icon: "📠",
-        titleAr: "آلات التصوير", titleEn: "Photocopiers",
-        products: [
-            { name: "Xerox WorkCentre 6515", image: "https://placehold.co/400x300/E08A1E/white?text=Xerox+Copier", badge: "احترافي", specs: ["طباعة ملونة", "سرعة: 30 صفحة/دقيقة", "فيدر تلقائي", "شبكة سلكية/لاسلكية"], specsEn: ["Color Print", "30 ppm", "Auto Feeder", "Wired/Wireless"] },
-            { name: "Canon imageRUNNER 2525i", image: "https://placehold.co/400x300/0B2A4A/white?text=Canon+Copier", badge: "مكتبي", specs: ["تصوير وطباعة", "سرعة: 25 صفحة/دقيقة", "سكانر عالي الدقة", "درجين للورق"], specsEn: ["Copy & Print", "25 ppm", "High Res Scan", "Dual Trays"] },
-            { name: "Brother MFC-L8900CDW", image: "https://placehold.co/400x300/1a3d66/white?text=Brother+MFC", badge: "متعدد المهام", specs: ["طباعة-تصوير-فاكس", "سرعة: 33 صفحة/دقيقة", "اتصال شبكي", "درج 300 ورقة"], specsEn: ["Print-Copy-Fax", "33 ppm", "Network", "300-sheet"] }
-        ]
-    },
-    {
-        id: "inks", icon: "🧴",
-        titleAr: "الأحبار والتونرات", titleEn: "Inks & Toners",
-        products: [
-            { name: "HP 305A Original Toner", image: "https://placehold.co/400x300/E08A1E/white?text=HP+Toner", badge: "أصلي 100%", specs: ["متوافق HP M404/M405", "إنتاجية 3,000 صفحة", "لون أسود", "ضمان الجودة"], specsEn: ["For HP M404/M405", "3,000 pages", "Black", "Guaranteed"] },
-            { name: "Canon Cartridge 054H", image: "https://placehold.co/400x300/0F6E3E/white?text=Canon+Cartridge", badge: "عالية السعة", specs: ["متوافق Canon LBP226", "إنتاجية 5,100 صفحة", "لون أسود", "خرطوشة أصلية"], specsEn: ["For Canon LBP226", "5,100 pages", "Black", "Original"] },
-            { name: "Epson EcoTank Ink", image: "https://placehold.co/400x300/0B2A4A/white?text=Epson+Ink", badge: "اقتصادي", specs: ["عبوة 70 مل", "إنتاجية 4,500 صفحة", "لون أسود", "متوافق EcoTank"], specsEn: ["70ml Bottle", "4,500 pages", "Black", "For EcoTank"] }
-        ]
-    }
-];
+const tradeServices = services.filter((service) => service.division === "trade");
+const catalogCategories = ["printers", "inks", "copiers", "maintenance"];
 
 function Commercial() {
-    const lang = localStorage.getItem("language") || "ar";
-    const dir = lang === "ar" ? "rtl" : "ltr";
-    const t = (ar, en) => lang === "ar" ? ar : en;
+    const language = localStorage.getItem("language") || "ar";
+    const direction = language === "ar" ? "rtl" : "ltr";
+    const t = (ar, en) => language === "ar" ? ar : en;
+    const heroImage = tradeServices[2]?.image || tradeServices[0]?.image;
 
     return (
-        <main className="commercial-page" dir={dir}>
-            <section className="comm-header">
-                <div className="container">
-                    <span className="comm-icon-large">💼</span>
-                    <h1 className="comm-heading">{t("القطاع التجاري", "Commercial Sector")}</h1>
-                    <p className="comm-subheading">{t("أجهزة ومستلزمات المكاتب - طابعات، آلات تصوير، أحبار أصلية", "Office supplies - Printers, copiers, original inks")}</p>
-                </div>
-            </section>
-
-            {sections.map((sec) => (
-                <section key={sec.id} className="comm-section">
-                    <div className="container">
-                        <div className="comm-section-head">
-                            <span className="comm-section-icon">{sec.icon}</span>
-                            <h2 className="comm-section-title">{t(sec.titleAr, sec.titleEn)}</h2>
-                        </div>
-                        <div className="comm-products">
-                            {sec.products.map((p, i) => (
-                                <div key={i} className="comm-product">
-                                    <div className="comm-product-img">
-                                        <img src={p.image} alt={p.name} loading="lazy" />
-                                        <span className="comm-badge">{t(p.badge, p.badge === "الأكثر مبيعاً" ? "Best Seller" : p.badge === "جديد" ? "New" : p.badge === "اقتصادي" ? "Economical" : p.badge === "احترافي" ? "Professional" : p.badge === "مكتبي" ? "Office" : p.badge === "متعدد المهام" ? "Multi-Task" : p.badge === "أصلي 100%" ? "100% Original" : p.badge === "عالية السعة" ? "High Yield" : p.badge)}</span>
-                                    </div>
-                                    <div className="comm-product-info">
-                                        <h3 className="comm-product-name">{p.name}</h3>
-                                        <ul className="comm-specs">
-                                            {(lang === "ar" ? p.specs : p.specsEn).map((s, j) => (
-                                                <li key={j}><span className="spec-dot"></span>{s}</li>
-                                            ))}
-                                        </ul>
-                                        <Link to="/contact" className="comm-order-btn">
-                                            {t("اطلب الخدمة", "Request Service")}
-                                        </Link>
-                                    </div>
-                                </div>
-                            ))}
+        <main className="commercial-page" dir={direction}>
+            <section className="trade-hero">
+                <div className="container trade-hero-grid">
+                    <div className="trade-hero-copy">
+                        <span className="trade-eyebrow">{t("قطاع التجارة والمبيعات", "Trade & Sales Sector")}</span>
+                        <h1>{t("حلول توريد وتجهيز تدعم أعمالك", "Supply solutions that support your business")}</h1>
+                        <p>
+                            {t(
+                                "نوفر أجهزة الحاسب والطابعات ومستلزمات المكاتب، إلى جانب خدمات الصيانة والدعم الفني، لتلبية احتياجات المنشآت الحكومية والخاصة من مصدر واحد.",
+                                "We supply computers, printers and office equipment alongside maintenance and technical support for government and private organizations."
+                            )}
+                        </p>
+                        <div className="trade-hero-actions">
+                            <Link to="/contact" className="trade-primary-btn">{t("اطلب عرض سعر", "Request a quote")}</Link>
+                            <a href="#commercial-catalog" className="trade-secondary-btn">{t("استعرض المنتجات", "Explore products")}</a>
                         </div>
                     </div>
-                </section>
-            ))}
 
-            <section className="comm-brands">
-                <div className="container">
-                    <h2 className="comm-brands-title">{t("الماركات المعتمدة", "Authorized Brands")}</h2>
-                    <div className="comm-brands-grid">
-                        {["HP", "Canon", "Epson", "Brother", "Xerox", "Samsung"].map((b, i) => (
-                            <div key={i} className="comm-brand-item">{b}</div>
-                        ))}
+                    <div className="trade-hero-visual">
+                        <img src={heroImage} alt={t("تجهيز المكاتب والمنشآت", "Office and facility supplies")} />
+                        <div className="trade-visual-label">
+                            <strong>{t("توريد متكامل", "Integrated supply")}</strong>
+                            <span>{t("أجهزة، مستلزمات، تجهيز ودعم", "Devices, supplies, setup and support")}</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section className="comm-banner">
+            <section className="trade-pillars" aria-label={t("مزايا القطاع التجاري", "Commercial sector advantages")}>
+                <div className="container trade-pillars-grid">
+                    <div><strong>{t("أجهزة مختارة", "Selected devices")}</strong><span>{t("حلول مناسبة لاحتياج المنشأة", "Solutions matched to business needs")}</span></div>
+                    <div><strong>{t("توريد وتجهيز", "Supply and setup")}</strong><span>{t("من الطلب حتى التسليم", "From order through delivery")}</span></div>
+                    <div><strong>{t("مستلزمات أصلية", "Original supplies")}</strong><span>{t("أحبار وقطع غيار موثوقة", "Reliable inks and spare parts")}</span></div>
+                    <div><strong>{t("دعم فني", "Technical support")}</strong><span>{t("صيانة للأجهزة والشبكات", "Device and network maintenance")}</span></div>
+                </div>
+            </section>
+
+            <section className="trade-catalog" id="commercial-catalog">
                 <div className="container">
-                    <h2 className="comm-banner-title">{t("كل ما تحتاجه لمكتبك في مكان واحد", "Everything for your office in one place")}</h2>
-                    <Link to="/contact" className="comm-banner-btn">{t("اطلب عرض سعر", "Get a Quote")}</Link>
+                    <div className="trade-section-heading">
+                        <div>
+                            <span>{t("كتالوج القطاع التجاري", "Trade catalog")}</span>
+                            <h2>{t("المنتجات والخدمات", "Products and services")}</h2>
+                        </div>
+                        <p>{t("استعرض المنتجات حسب الفئة، وابحث بالموديل أو رقم الحبر قبل طلب عرض السعر.", "Browse by category and search by model or supply code before requesting a quotation.")}</p>
+                    </div>
+
+                    <div className="trade-catalog-grid">
+                        {catalogCategories.map((slug, index) => {
+                            const category = commercialCategories[slug];
+
+                            return (
+                                <Link to={`/services/commercial/${slug}`} key={slug} className="trade-catalog-card">
+                                    <img src={category.image} alt={t(category.titleAr, category.titleEn)} loading="lazy" />
+                                    <span className="trade-catalog-number">{String(index + 1).padStart(2, "0")}</span>
+                                    <div>
+                                        <span>{t(category.eyebrowAr, category.eyebrowEn)}</span>
+                                        <h3>{t(category.titleAr, category.titleEn)}</h3>
+                                        <p>{t(category.descriptionAr, category.descriptionEn)}</p>
+                                        <strong>{t("عرض التفاصيل", "View details")} <span aria-hidden="true">←</span></strong>
+                                    </div>
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            <section className="trade-process">
+                <div className="container trade-process-grid">
+                    <div className="trade-process-copy">
+                        <span>{t("آلية التوريد", "Supply process")}</span>
+                        <h2>{t("من تحديد الاحتياج إلى الدعم الفني", "From requirements to technical support")}</h2>
+                        <p>{t("نتعامل مع طلبات التوريد كحل متكامل، يبدأ بفهم المواصفات وينتهي بتسليم جاهز للاستخدام.", "We treat procurement as a complete solution, from understanding specifications to ready-to-use delivery.")}</p>
+                    </div>
+
+                    <div className="trade-process-steps">
+                        <div><span>01</span><div><h3>{t("تحديد المواصفات", "Define specifications")}</h3><p>{t("مراجعة الاحتياج والكميات وبيئة الاستخدام.", "Reviewing requirements, quantities and the operating environment.")}</p></div></div>
+                        <div><span>02</span><div><h3>{t("التوريد والتجهيز", "Supply and setup")}</h3><p>{t("تجهيز الأجهزة والمستلزمات وفق الطلب المعتمد.", "Preparing devices and supplies to the approved request.")}</p></div></div>
+                        <div><span>03</span><div><h3>{t("التسليم والدعم", "Delivery and support")}</h3><p>{t("تسليم منظم مع خدمات الصيانة والدعم الفني.", "Structured delivery with maintenance and technical support.")}</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <ClientsMarquee />
+
+            <section className="trade-cta">
+                <div className="container">
+                    <div>
+                        <span>{t("جاهزون لتلبية احتياج منشأتك", "Ready to support your organization")}</span>
+                        <h2>{t("اطلب عرض سعر للمنتجات والتجهيزات", "Request a quote for products and equipment")}</h2>
+                    </div>
+                    <Link to="/contact" className="trade-cta-btn">{t("تواصل معنا", "Contact us")}</Link>
                 </div>
             </section>
         </main>

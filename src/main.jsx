@@ -64,6 +64,10 @@ import "./assets/styles/main.css";
 import "./assets/styles/pages.css";
 import "./assets/styles/mobile.css";
 
+const savedLanguage = localStorage.getItem("language") || "ar";
+document.documentElement.lang = savedLanguage;
+document.documentElement.dir = savedLanguage === "ar" ? "rtl" : "ltr";
+
 
 
 

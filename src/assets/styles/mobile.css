@@ -99,12 +99,12 @@ Mobile Responsive Styles
     }
     
     .hero h1{
-        font-size:24px !important;
-        line-height:1.4;
+        font-size:32px !important;
+        line-height:1.25;
     }
     
     .hero p{
-        font-size:15px !important;
+        font-size:16px !important;
     }
     
     .hero-content{
@@ -160,7 +160,7 @@ Mobile Responsive Styles
     }
     
     .contact-section h2{
-        font-size:22px !important;
+        font-size:28px !important;
     }
     
     .contact-section p{
@@ -198,7 +198,7 @@ Mobile Responsive Styles
     }
     
     .hero h1{
-        font-size:22px !important;
+        font-size:30px !important;
     }
     
     .company-name h2{
@@ -345,7 +345,7 @@ Mobile Responsive Styles
 /* Mobile Typography */
 @media (max-width:480px){
     section h2{
-        font-size:26px !important;
+        font-size:28px !important;
     }
     
     .section-description{
@@ -373,5 +373,55 @@ Mobile Responsive Styles
         min-height:44px;
         display:flex;
         align-items:center;
+    }
+}
+
+/* Mobile Footer Logo */
+@media (max-width:480px){
+    .footer-logo{
+        width:72px;
+        height:72px;
+        margin-inline:auto;
+    }
+}
+
+/* Infrastructure and projects pages */
+@media(max-width:768px){
+    .infra-header{
+        padding:88px 0;
+    }
+
+    .infra-heading{
+        font-size:34px;
+    }
+
+    .infra-subheading{
+        font-size:16px;
+    }
+
+    .projects-hero{
+        padding:64px 0 58px;
+    }
+
+    .projects-showcase{
+        padding:56px 0 64px;
+    }
+
+    .projects-showcase-heading{
+        display:block;
+        margin-bottom:28px;
+    }
+
+    .projects-showcase-heading h2{
+        font-size:27px;
+    }
+
+    .projects-showcase-heading p{
+        margin-top:14px;
+        font-size:15px;
+    }
+
+    .projects-page .project-image{
+        height:220px;
     }
 }

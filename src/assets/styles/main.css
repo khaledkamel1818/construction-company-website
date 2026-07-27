@@ -488,7 +488,7 @@ section h2{
 
 
 /*======================================================
-القسم الرئيسي - Hero
+Hero
 ======================================================*/
 
 .hero{
@@ -500,7 +500,7 @@ section h2{
         rgba(11,42,74,.85),
         rgba(11,42,74,.85)
     ),
-    url("/images/projects/hero.jpg");
+    url("/images/projects/hero-telecom.png");
     background-size:cover;
     background-position:center;
     position:relative;
@@ -581,7 +581,6 @@ section h2{
     color:#0B2A4A;
     transform:translateY(-3px);
 }
-
 
 /*======================================================
 قسم عن الشركة - About
@@ -813,23 +812,13 @@ section h2{
 ======================================================*/
 
 .main-footer{
-    background:#071426;
+    background:linear-gradient(145deg, #071426 0%, #10283a 52%, #142d31 100%);
     color:#ffffff;
     padding:80px 8% 40px;
     position:relative;
     overflow:hidden;
 }
 
-.main-footer::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e08a1e' fill-opacity='0.02'%3E%3Cpath d='M20 0l20 20-20 20L0 20z'/%3E%3C/g%3E%3C/svg%3E");
-    opacity:0.5;
-}
 
 .footer-content{
     display:grid;
@@ -838,6 +827,18 @@ section h2{
     margin-bottom:50px;
     position:relative;
     z-index:2;
+}
+
+.footer-logo{
+    width:82px;
+    height:82px;
+    object-fit:contain;
+    margin-bottom:20px;
+    border-radius:16px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    padding:10px;
+    box-shadow:0 14px 34px rgba(0,0,0,.2);
 }
 
 .main-footer h3{

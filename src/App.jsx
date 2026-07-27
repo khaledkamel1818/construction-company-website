@@ -9,6 +9,7 @@ import Partners from "./pages/Partners";
 import Contact from "./pages/Contact";
 import Infrastructure from "./pages/Infrastructure";
 import Commercial from "./pages/Commercial";
+import CommercialCategory from "./pages/CommercialCategory";
 import Rental from "./pages/Rental";
 
 function App() {
@@ -21,6 +22,10 @@ function App() {
                 <Route path="/services" element={<Services />} />
                 <Route path="/services/infrastructure" element={<Infrastructure />} />
                 <Route path="/services/commercial" element={<Commercial />} />
+                <Route path="/services/commercial/printers" element={<CommercialCategory category="printers" />} />
+                <Route path="/services/commercial/inks" element={<CommercialCategory category="inks" />} />
+                <Route path="/services/commercial/copiers" element={<CommercialCategory category="copiers" />} />
+                <Route path="/services/commercial/maintenance" element={<CommercialCategory category="maintenance" />} />
                 <Route path="/services/rental" element={<Rental />} />
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/partners" element={<Partners />} />

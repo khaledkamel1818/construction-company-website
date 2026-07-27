@@ -44,7 +44,7 @@ function Home() {
                         </p>
                         <p>
                             {language === "ar"
-                                ? "نمكلك خبرة متخصصة في تنفيذ أعمال شبكات الاتصالات، مشاريع البنية التحتية ، أعمال الحفر للخدمات العامة، ومشاريع توصيل شبكات الألياف البصرية."
+                                ? "نملك خبرة متخصصة في تنفيذ أعمال شبكات الاتصالات، مشاريع البنية التحتية ، أعمال الحفر للخدمات العامة، ومشاريع توصيل شبكات الألياف البصرية."
                                 : "We have specialized expertise in telecom networks, residential infrastructure, public utility excavation, and fiber optic network projects."}
                         </p>
                         <p>

@@ -47,6 +47,11 @@ function Footer() {
             <div className="footer-content">
                 {/* معلومات عن الشركة */}
                 <div className="footer-about">
+                    <img
+                        src="/images/clients/logo.png"
+                        alt={language === "ar" ? company.nameAr : company.nameEn}
+                        className="footer-logo"
+                    />
                     <h3>
                         {language === "ar" ? "شركة عالم الأوائل للتجارة والمقاولات" : "Alam Al-Awael Trading and Contracting Co."}
                     </h3>
