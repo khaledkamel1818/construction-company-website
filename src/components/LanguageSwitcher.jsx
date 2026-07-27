@@ -60,7 +60,12 @@ function LanguageSwitcher() {
     };
 
     return (
-        <button className="language-switcher" onClick={changeLanguage} aria-label="تغيير اللغة">
+        <button
+            type="button"
+            className="language-switcher"
+            onClick={changeLanguage}
+            aria-label={language === "ar" ? "تغيير اللغة إلى الإنجليزية" : "Change language to Arabic"}
+        >
             <span className="lang-icon">{language === "ar" ? "EN" : "AR"}</span>
             <span className="lang-text">{language === "ar" ? "English" : "العربية"}</span>
         </button>

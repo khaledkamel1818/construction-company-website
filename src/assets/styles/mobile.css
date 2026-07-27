@@ -88,7 +88,39 @@ Mobile Responsive Styles
     }
     
     .header-actions{
+        position:absolute;
+        top:50%;
+        inset-inline-end:68px;
+        z-index:1002;
+        display:flex;
+        transform:translateY(-50%);
+    }
+
+    .header-actions .contact-button{
         display:none;
+    }
+
+    .header-actions .language-switcher{
+        width:42px;
+        height:42px;
+        display:grid;
+        place-items:center;
+        margin:0;
+        padding:0;
+        border-radius:5px;
+        background:rgba(255,255,255,.08);
+    }
+
+    .header-actions .language-switcher:hover{
+        transform:none;
+    }
+
+    .header-actions .lang-text{
+        display:none;
+    }
+
+    .header-actions .lang-icon{
+        font-size:13px;
     }
 }
 
@@ -110,7 +142,21 @@ Mobile Responsive Styles
         white-space:nowrap;
         overflow:hidden;
         text-overflow:ellipsis;
-        max-width:185px;
+        max-width:155px;
+    }
+
+    .header-actions{
+        inset-inline-end:60px;
+    }
+}
+
+@media (max-width:360px){
+    .company-name h2{
+        font-size:19px;
+    }
+
+    .company-name span{
+        max-width:112px;
     }
 }
 
