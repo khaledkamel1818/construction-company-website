@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { FiChevronDown } from "react-icons/fi";
 import company from "../data/company";
@@ -11,6 +11,9 @@ function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const language = localStorage.getItem("language") || "ar";
     const direction = language === "ar" ? "rtl" : "ltr";
+    const headerRef = useRef(null);
+    const dropdownTimeout = useRef(null);
+    const isHoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     // إغلاق القائمة عند تغيير اللغة
     useEffect(() => {
@@ -20,9 +23,12 @@ function Navbar() {
 
     useEffect(() => {
         const handleClickOutside = (e) => {
-            if (mobileMenu && !e.target.closest('.main-header')) {
-                setMobileMenu(false);
+            if (!headerRef.current) return;
+
+            // إغلاق القائمة المنسدلة إذا نقر المستخدم خارج الهيدر
+            if (!headerRef.current.contains(e.target)) {
                 setOpenDropdown(null);
+                setMobileMenu(false);
             }
         };
 
@@ -33,14 +39,14 @@ function Navbar() {
             }
         };
 
-        document.addEventListener('click', handleClickOutside);
+        document.addEventListener('mousedown', handleClickOutside);
         document.addEventListener('keydown', handleKeyDown);
 
         return () => {
-            document.removeEventListener('click', handleClickOutside);
+            document.removeEventListener('mousedown', handleClickOutside);
             document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [mobileMenu]);
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -55,8 +61,41 @@ function Navbar() {
         setOpenDropdown(null);
     };
 
+    const handleDropdownToggle = (id) => {
+        setOpenDropdown(openDropdown === id ? null : id);
+    };
+
+    const handleDropdownEnter = (id) => {
+        if (!isHoverDevice) return;
+        if (dropdownTimeout.current) {
+            clearTimeout(dropdownTimeout.current);
+            dropdownTimeout.current = null;
+        }
+        setOpenDropdown(id);
+    };
+
+    const handleDropdownLeave = () => {
+        if (!isHoverDevice) return;
+        dropdownTimeout.current = setTimeout(() => {
+            setOpenDropdown(null);
+        }, 150);
+    };
+
+    // تنظيف التايمر عند إلغاء التركيب
+    useEffect(() => {
+        return () => {
+            if (dropdownTimeout.current) {
+                clearTimeout(dropdownTimeout.current);
+            }
+        };
+    }, []);
+
     return (
-        <header className={`main-header ${scrolled ? "scrolled" : ""}`} dir={direction}>
+        <header
+            ref={headerRef}
+            className={`main-header ${scrolled ? "scrolled" : ""}`}
+            dir={direction}
+        >
             <div className="header-container">
                 <Link to="/" className="brand" onClick={handleNavClick}>
                     <img
@@ -86,7 +125,12 @@ function Navbar() {
                 <nav className={`navigation ${mobileMenu ? 'active' : ''}`}>
                     {navigation.map((item) => (
                         item.dropdown ? (
-                            <div key={item.id} className="nav-item has-dropdown">
+                            <div
+                                key={item.id}
+                                className={`nav-item has-dropdown ${openDropdown === item.id ? "dropdown-open" : ""}`}
+                                onMouseEnter={() => handleDropdownEnter(item.id)}
+                                onMouseLeave={handleDropdownLeave}
+                            >
                                 <div className="nav-dropdown-heading">
                                     <NavLink
                                         to={item.path}
@@ -98,14 +142,22 @@ function Navbar() {
                                     <button
                                         type="button"
                                         className="dropdown-control"
-                                        onClick={() => setOpenDropdown(openDropdown === item.id ? null : item.id)}
+                                        onClick={() => handleDropdownToggle(item.id)}
                                         aria-label={language === "ar" ? "عرض أقسام الخدمات" : "Show service sectors"}
                                         aria-expanded={openDropdown === item.id}
                                     >
                                         <FiChevronDown className="dropdown-arrow" aria-hidden="true" />
                                     </button>
                                 </div>
-                                <div className={`dropdown-menu ${openDropdown === item.id ? "open" : ""}`}>
+                                <div
+                                    className={`dropdown-menu ${openDropdown === item.id ? "open" : ""}`}
+                                    onMouseEnter={() => {
+                                        if (dropdownTimeout.current) {
+                                            clearTimeout(dropdownTimeout.current);
+                                            dropdownTimeout.current = null;
+                                        }
+                                    }}
+                                >
                                     {item.dropdown.map((sub) => (
                                         <NavLink
                                             key={sub.id}

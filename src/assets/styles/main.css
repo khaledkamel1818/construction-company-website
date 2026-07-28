@@ -645,7 +645,29 @@ Hero
 ======================================================*/
 
 .about-section{
-    background:#f8f9fb;
+    background:
+        #f8f9fb,
+        radial-gradient(circle at 85% 15%, rgba(224,138,30,.04) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(11,42,74,.04) 0%, transparent 50%);
+    position:relative;
+}
+
+.about-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+        radial-gradient(circle at 30% 40%, rgba(224,138,30,.03) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(11,42,74,.03) 0%, transparent 30%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e08a1e' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size:100% 100%, 100% 100%, 60px 60px;
+    pointer-events:none;
+}
+
+.about-section .about-content{
+    position:relative;
+    z-index:1;
 }
 
 .about-content{
@@ -678,7 +700,29 @@ Hero
 ======================================================*/
 
 .services-section{
-    background:#ffffff;
+    background:
+        #ffffff,
+        radial-gradient(circle at 5% 50%, rgba(224,138,30,.03) 0%, transparent 40%),
+        radial-gradient(circle at 95% 50%, rgba(11,42,74,.03) 0%, transparent 40%);
+    position:relative;
+}
+
+.services-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(224,138,30,.02) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(15,110,62,.02) 0%, transparent 25%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e08a1e' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size:100% 100%, 100% 100%, 60px 60px;
+    pointer-events:none;
+}
+
+.services-section .section-container{
+    position:relative;
+    z-index:1;
 }
 
 .cards{
@@ -784,7 +828,28 @@ Hero
 ======================================================*/
 
 .projects-section{
-    background:#f8f9fb;
+    background:
+        #f8f9fb,
+        radial-gradient(circle at 10% 20%, rgba(224,138,30,.03) 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(11,42,74,.03) 0%, transparent 35%);
+    position:relative;
+}
+
+.projects-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(15,110,62,.02) 0%, transparent 20%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e08a1e' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size:100% 100%, 60px 60px;
+    pointer-events:none;
+}
+
+.projects-section .section-container{
+    position:relative;
+    z-index:1;
 }
 
 .projects-grid{
@@ -1101,13 +1166,104 @@ Hero
 
 
 /*======================================================
-تأثيرات الظهور - Animations
+تأثيرات الظهور والتفاعل - Animations & Interactions
 ======================================================*/
 
 .card,
 .project-box,
 .number-box{
     animation:none;
+}
+
+/* ===== تأثيرات hover متطورة ===== */
+
+/* بطاقات الخدمات */
+.card{
+    position:relative;
+    isolation:isolate;
+    transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(224,138,30,.12), rgba(15,110,62,.06));
+    opacity:0;
+    transition:opacity .4s ease;
+    z-index:-1;
+}
+
+.card:hover::before{
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+/* بطاقات المشاريع */
+.project-box{
+    position:relative;
+    isolation:isolate;
+    transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s ease;
+}
+
+.project-box::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:16px;
+    background:linear-gradient(135deg, #E08A1E, #0F6E3E, #E08A1E);
+    background-size:300% 300%;
+    opacity:0;
+    transition:opacity .5s ease;
+    z-index:-1;
+}
+
+.project-box:hover::after{
+    opacity:1;
+}
+
+.project-box img{
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+
+.project-box:hover img{
+    transform:scale(1.08);
+}
+
+/* أرقام الشركة */
+.number-box{
+    transition:transform .35s ease,background .35s ease,border-color .35s ease;
+}
+
+.number-box:hover{
+    transform:translateY(-8px) scale(1.03);
+    border-color:#E08A1E;
+    background:rgba(224,138,30,.15);
+}
+
+.number-box:hover strong{
+    animation:pulseNumber .8s ease;
+}
+
+@keyframes pulseNumber{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+}
+
+/* أيقونة الخدمة */
+.service-icon{
+    display:inline-block;
+    font-size:48px;
+    transition:transform .4s ease;
+}
+
+.card:hover .service-icon{
+    transform:scale(1.2) rotate(-5deg);
 }
 
 @keyframes fadeUp{
@@ -1119,6 +1275,87 @@ Hero
         opacity:1;
         transform:translateY(0);
     }
+}
+
+/* تأثير تموج على الأزرار */
+.btn-primary,
+.btn-secondary,
+.contact-button{
+    position:relative;
+    overflow:hidden;
+}
+
+.btn-primary::after,
+.btn-secondary::after,
+.contact-button::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    transform:translate(-50%,-50%);
+    transition:width .6s ease,height .6s ease;
+}
+
+.btn-primary:active::after,
+.btn-secondary:active::after,
+.contact-button:active::after{
+    width:300px;
+    height:300px;
+}
+
+/* تأثير ظهور الصفحة */
+@keyframes pageEnter{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.home-page > section:first-child{
+    animation:pageEnter .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.home-page > section:nth-child(2){
+    animation:pageEnter .8s cubic-bezier(.22,1,.36,1) .15s both;
+}
+
+.home-page > section:nth-child(3){
+    animation:pageEnter .8s cubic-bezier(.22,1,.36,1) .3s both;
+}
+
+/* تأثير hover على روابط الفوتر */
+.footer-links a{
+    position:relative;
+    padding-inline-start:0;
+    transition:padding-inline-start .3s ease,color .3s ease;
+}
+
+.footer-links a::before{
+    content:"";
+    position:absolute;
+    inset-inline-start:0;
+    top:50%;
+    width:0;
+    height:2px;
+    background:#E08A1E;
+    transform:translateY(-50%);
+    transition:width .3s ease;
+}
+
+.footer-links a:hover{
+    padding-inline-start:16px;
+}
+
+.footer-links a:hover::before{
+    width:8px;
 }
 
 /*======================================================
@@ -1232,6 +1469,11 @@ select:focus-visible{
         animation-duration:.01ms !important;
         animation-iteration-count:1 !important;
         transition-duration:.01ms !important;
+    }
+
+    .clients-track{
+        animation-duration:30s !important;
+        animation-iteration-count:infinite !important;
     }
 
     .site-reveal,
