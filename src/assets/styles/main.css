@@ -70,11 +70,22 @@ html{
 
 body{
     font-family:"Tajawal", "Tahoma", sans-serif;
-    direction:rtl;
     background:#ffffff;
     color:#222;
     line-height:1.8;
     overflow-x:hidden;
+}
+
+/* العربية */
+html[dir="rtl"] body{
+    direction:rtl;
+    text-align:right;
+}
+
+/* الإنجليزية */
+html[dir="ltr"] body{
+    direction:ltr;
+    text-align:left;
 }
 
 img{
@@ -581,6 +592,31 @@ Hero
     color:#ffffff;
     position:relative;
     z-index:2;
+}
+/* اللغة العربية */
+html[lang="ar"] .hero-content{
+    direction:rtl;
+    text-align:right;
+    margin-right:8%;
+    margin-left:0;
+}
+
+/* اللغة الإنجليزية */
+html[lang="en"] .hero-content{
+    direction:ltr;
+    text-align:left;
+    margin-left:8%;
+    margin-right:0;
+}
+
+html[lang="en"] .hero-actions{
+    direction:ltr;
+    justify-content:flex-start;
+}
+
+html[lang="ar"] .hero-actions{
+    direction:rtl;
+    justify-content:flex-start;
 }
 
 .hero h1{
