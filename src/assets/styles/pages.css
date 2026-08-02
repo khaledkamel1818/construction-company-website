@@ -5465,19 +5465,6 @@
     transition:transform 0.5s ease;
 }
 
-.rental-card-image-contained{
-    padding:14px;
-    background:#ffffff;
-}
-
-.rental-card-image-contained img{
-    object-fit:contain;
-}
-
-.rental-card-image-contained .rental-card-overlay{
-    background:linear-gradient(0deg,rgba(11,42,74,.45) 0%,rgba(11,42,74,0) 52%);
-}
-
 .rental-card:hover .rental-card-image img{
     transform:scale(1.08);
 }
@@ -6033,10 +6020,6 @@
     .rental-card-image{
         height:auto;
         aspect-ratio:16 / 9;
-    }
-
-    .rental-card-image-contained{
-        padding:10px;
     }
 
     .rental-card:hover{

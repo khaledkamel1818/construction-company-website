@@ -9,8 +9,6 @@ const equipment = [
         categoryEn: "Backhoe Loaders",
         specsAr: ["الحجم: 424"],
         specsEn: ["Size: 424"],
-        monthlyPriceAr: "15,000 ريال",
-        monthlyPriceEn: "SAR 15,000",
         image: "/images/rental/backhoe-loader.jpeg"
     },
     {
@@ -23,8 +21,6 @@ const equipment = [
         categoryEn: "Roadwork Equipment",
         specsAr: ["الحجم: 13-20 سم"],
         specsEn: ["Size: 13-20 cm"],
-        monthlyPriceAr: "20,000 ريال",
-        monthlyPriceEn: "SAR 20,000",
         image: "/images/rental/asphalt-trencher.jpeg"
     },
     {
@@ -37,8 +33,6 @@ const equipment = [
         categoryEn: "Bobcat Loaders",
         specsAr: ["الحجم: 216B"],
         specsEn: ["Size: 216B"],
-        monthlyPriceAr: "14,000 ريال",
-        monthlyPriceEn: "SAR 14,000",
         image: "/images/rental/bobcat.jpeg"
     },
     {
@@ -51,8 +45,6 @@ const equipment = [
         categoryEn: "Bobcat Loaders",
         specsAr: ["الحجم: 216B"],
         specsEn: ["Size: 216B"],
-        monthlyPriceAr: "15,000 ريال",
-        monthlyPriceEn: "SAR 15,000",
         image: "/images/rental/bobcat-sweeper.png"
     },
     {
@@ -65,8 +57,6 @@ const equipment = [
         categoryEn: "Trailers",
         specsAr: ["الحجم: 24 م²"],
         specsEn: ["Size: 24 m²"],
-        monthlyPriceAr: "16,000 ريال",
-        monthlyPriceEn: "SAR 16,000",
         image: "/images/rental/tipper-trailer.jpeg"
     },
     {
@@ -79,8 +69,6 @@ const equipment = [
         categoryEn: "Trailers",
         specsAr: ["الطول: 13 متر"],
         specsEn: ["Length: 13 m"],
-        monthlyPriceAr: "16,000 ريال",
-        monthlyPriceEn: "SAR 16,000",
         image: "/images/rental/flatbed-trailer.jpg"
     },
     {
@@ -93,8 +81,6 @@ const equipment = [
         categoryEn: "Trailers",
         specsAr: ["الطول: 16 متر"],
         specsEn: ["Length: 16 m"],
-        monthlyPriceAr: "17,000 ريال",
-        monthlyPriceEn: "SAR 17,000",
         image: "/images/rental/lowbed-trailer.jpeg"
     },
     {
@@ -107,8 +93,6 @@ const equipment = [
         categoryEn: "Dyna Trucks",
         specsAr: ["الحمولة: 3 أطنان أو 5 أطنان"],
         specsEn: ["Capacity: 3 tons or 5 tons"],
-        monthlyPriceAr: "9,000 ريال",
-        monthlyPriceEn: "SAR 9,000",
         image: "/images/rental/dyna-tipper.jpeg"
     },
     {
@@ -121,8 +105,6 @@ const equipment = [
         categoryEn: "Dyna Trucks",
         specsAr: ["الحمولة: 4.5 طن"],
         specsEn: ["Capacity: 4.5 tons"],
-        monthlyPriceAr: "9,000 ريال",
-        monthlyPriceEn: "SAR 9,000",
         image: "/images/rental/dyna-cargo.jpeg"
     },
     {
@@ -135,8 +117,6 @@ const equipment = [
         categoryEn: "Rollers",
         specsAr: ["الحجم: 120 سم"],
         specsEn: ["Size: 120 cm"],
-        monthlyPriceAr: "10,000 ريال",
-        monthlyPriceEn: "SAR 10,000",
         image: "/images/rental/road-roller.jpeg"
     },
     {
@@ -149,8 +129,6 @@ const equipment = [
         categoryEn: "Air Compressors",
         specsAr: ["الحجم: 4 سلندر"],
         specsEn: ["Size: 4 cylinders"],
-        monthlyPriceAr: "10,000 ريال",
-        monthlyPriceEn: "SAR 10,000",
         image: "/images/rental/air-compressor.jpeg"
     },
     {
@@ -161,10 +139,8 @@ const equipment = [
         category: "crane",
         categoryAr: "كرينات",
         categoryEn: "Cranes",
-        specsAr: ["25 طن: 33,000 ريال", "50 طن: 39,000 ريال", "100 طن: 45,000 ريال"],
-        specsEn: ["25 tons: SAR 33,000", "50 tons: SAR 39,000", "100 tons: SAR 45,000"],
-        monthlyPriceAr: "يبدأ من 33,000 ريال",
-        monthlyPriceEn: "From SAR 33,000",
+        specsAr: ["25 طن", "50 طن", "100 طن"],
+        specsEn: ["25 tons", "50 tons", "100 tons"],
         image: "/images/rental/mobile-crane.jpeg"
     }
 ];

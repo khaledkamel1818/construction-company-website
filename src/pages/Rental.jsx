@@ -42,8 +42,8 @@ function Rental() {
                     </span>
                     <h1>{t("قطاع التأجير", "Rental Sector")}</h1>
                     <p>{t(
-                        "معدات متاحة للإيجار الشهري داخل منطقة الرياض، بالمقاسات والأسعار الموضحة.",
-                        "Equipment available for monthly rental within Riyadh, with listed sizes and prices."
+                        "معدات متاحة للإيجار الشهري داخل منطقة الرياض، الأسعار حسب الاتفاق.",
+                        "Equipment available for monthly rental within Riyadh, prices according to agreement."
                     )}</p>
                     <a href="#rental-equipment" className="rental-hero-action">
                         {t("استعرض المعدات", "View equipment")}
@@ -80,7 +80,7 @@ function Rental() {
                     <div className="rental-grid">
                         {filteredEquipment.map((item) => (
                             <div key={item.id} className="rental-card">
-                                <div className={`rental-card-image ${item.monthlyPriceAr ? "rental-card-image-contained" : ""}`}>
+                                <div className="rental-card-image">
                                     <img src={item.image} alt={language === "ar" ? item.nameAr : item.nameEn} loading="lazy" />
                                     <div className="rental-card-overlay"></div>
                                     <span className="rental-brand-badge">{item.model}</span>
@@ -99,12 +99,10 @@ function Rental() {
                                             )
                                         )}
                                     </ul>
-                                    {item.monthlyPriceAr && (
-                                        <div className="rental-price">
-                                            <span>{t("الإيجار الشهري", "Monthly rental")}</span>
-                                            <strong>{t(item.monthlyPriceAr, item.monthlyPriceEn)}</strong>
-                                        </div>
-                                    )}
+                                    <div className="rental-price">
+                                        <span>{t("الأسعار", "Prices")}</span>
+                                        <strong>{t("حسب الاتفاق", "According to agreement")}</strong>
+                                    </div>
                                     <div className="rental-card-footer">
                                         <span className="rental-category-tag">
                                             {language === "ar" ? item.categoryAr : item.categoryEn}
@@ -130,6 +128,7 @@ function Rental() {
                         <h2>{t("ملاحظات", "Notes")}</h2>
                     </div>
                     <ul>
+                        <li>{t("الأسعار حسب الاتفاق.", "Prices according to agreement.")}</li>
                         <li>{t("الأسعار داخل منطقة الرياض فقط.", "Prices apply within the Riyadh region only.")}</li>
                         <li>{t("الأسعار لا تشمل ضريبة القيمة المضافة.", "Prices exclude value-added tax.")}</li>
                         <li>{t("الأسعار تشمل السكن والديزل والإعاشة.", "Prices include accommodation, diesel and meals.")}</li>
