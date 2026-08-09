@@ -6,8 +6,8 @@ const defaultDescription =
     "شركة عالم الأوائل للتجارة والمقاولات - شركة رائدة في المقاولات العامة وصيانة المرافق وشبكات الألياف البصرية والبنية التحتية في المملكة العربية السعودية.";
 const defaultKeywords =
     "شركة مقاولات, عالم الأوائل, مقاولات عامة, بنية تحتية, شبكات ألياف بصرية, صيانة مرافق, الرياض, السعودية";
-const siteUrl = "https://alam-alaweal.com.sa";
-const defaultImage = `${siteUrl}/og-image.jpg`;
+const siteUrl = "https://www.alam-alaweal.com.sa";
+const defaultImage = `${siteUrl}/images/projects/hero.png`;
 
 export default function SEO({
     title,
@@ -24,7 +24,7 @@ export default function SEO({
         : defaultTitle;
     const pageDescription = description || defaultDescription;
     const pageKeywords = keywords || defaultKeywords;
-    const pageUrl = canonicalUrl || siteUrl;
+    const pageUrl = canonicalUrl || `${siteUrl}/`;
     const pageImage = image || defaultImage;
 
     return (
@@ -50,6 +50,7 @@ export default function SEO({
             <meta property="og:image" content={pageImage} />
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
+            <meta property="og:image:alt" content={pageTitle} />
 
             {/* Twitter Card */}
             <meta name="twitter:card" content="summary_large_image" />
@@ -67,8 +68,21 @@ export default function SEO({
                             "@type": "ListItem",
                             position: 1,
                             name: "الرئيسية",
-                            item: siteUrl,
+                            item: `${siteUrl}/`,
                         },
+                        ...(pageUrl !== `${siteUrl}/`
+                            ? [
+                                  {
+                                      "@type": "ListItem",
+                                      position: 2,
+                                      name: (title || company.shortNameAr).replace(
+                                          ` | ${company.nameAr}`,
+                                          ""
+                                      ),
+                                      item: pageUrl,
+                                  },
+                              ]
+                            : []),
                     ],
                 })}
             </script>

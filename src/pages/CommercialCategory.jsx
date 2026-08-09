@@ -8,6 +8,7 @@ import {
     maintenanceServices,
     printers,
 } from "../data/commercialCatalog";
+import SEO from "../components/SEO";
 
 const categoryLinks = ["printers", "inks", "copiers", "maintenance"];
 
@@ -53,6 +54,11 @@ function CommercialCategory({ category }) {
 
     return (
         <main className="catalog-page" dir={direction}>
+            <SEO
+                title={content.titleAr}
+                description={content.descriptionAr}
+                canonicalUrl={`https://www.alam-alaweal.com.sa/services/commercial/${category}`}
+            />
             <section className="catalog-hero">
                 <img src={content.image} alt={t(content.titleAr, content.titleEn)} />
                 <div className="catalog-hero-overlay"></div>

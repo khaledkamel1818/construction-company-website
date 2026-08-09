@@ -10,6 +10,7 @@ import {
     FiTruck
 } from "react-icons/fi";
 import { commercialCategories } from "../data/commercialCatalog";
+import SEO from "../components/SEO";
 
 function Services() {
     const language = localStorage.getItem("language") || "ar";
@@ -79,6 +80,11 @@ function Services() {
 
     return (
         <main className="services-page" dir={direction}>
+            <SEO
+                title="خدماتنا - مقاولات وتجارة وتأجير معدات"
+                description="خدمات شركة عالم الأوائل للتجارة والمقاولات: قطاع البنية التحتية والاتصالات، قطاع التجارة والمبيعات (طابعات وأحبار وآلات تصوير)، وقطاع تأجير المعدات في منطقة الرياض."
+                canonicalUrl="https://www.alam-alaweal.com.sa/services"
+            />
             <section className="services-hero">
                 <img
                     className="services-hero-image"

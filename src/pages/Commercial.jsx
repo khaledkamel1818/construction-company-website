@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import ClientsMarquee from "../components/ClientsMarquee";
 import services from "../data/services";
 import { commercialCategories } from "../data/commercialCatalog";
+import SEO from "../components/SEO";
 
 const tradeServices = services.filter((service) => service.division === "trade");
 const catalogCategories = ["printers", "inks", "copiers", "maintenance"];
@@ -14,6 +15,11 @@ function Commercial() {
 
     return (
         <main className="commercial-page" dir={direction}>
+            <SEO
+                title="قطاع التجارة والمبيعات - طابعات وأحبار وآلات تصوير"
+                description="توريد الطابعات وآلات التصوير والأحبار ومستلزمات المكاتب مع خدمات الصيانة والدعم الفني للمنشآت الحكومية والخاصة في المملكة العربية السعودية."
+                canonicalUrl="https://www.alam-alaweal.com.sa/services/commercial"
+            />
             <section className="trade-hero">
                 <div className="container trade-hero-grid">
                     <div className="trade-hero-copy">

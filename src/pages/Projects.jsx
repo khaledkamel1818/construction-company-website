@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
+import SEO from "../components/SEO";
 
 function Projects() {
     const language = localStorage.getItem("language") || "ar";
@@ -45,6 +46,11 @@ function Projects() {
 
     return (
         <main className="projects-page" dir={direction}>
+            <SEO
+                title="مشاريعنا - اتصالات وبنية تحتية"
+                description="مشاريع شركة عالم الأوائل للتجارة والمقاولات المنفذة في قطاعات الاتصالات والبنية التحتية وأعمال الحفر وتمديد الشبكات داخل المملكة العربية السعودية."
+                canonicalUrl="https://www.alam-alaweal.com.sa/projects"
+            />
             <section className="projects-hero">
                 <img
                     className="projects-hero-image"

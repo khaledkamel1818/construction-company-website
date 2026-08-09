@@ -1,6 +1,7 @@
 import { useState } from "react";
 import equipment from "../data/equipment";
 import company from "../data/company";
+import SEO from "../components/SEO";
 
 function Rental() {
     const language = localStorage.getItem("language") || "ar";
@@ -29,6 +30,11 @@ function Rental() {
 
     return (
         <main className="rental-page" dir={direction}>
+            <SEO
+                title="قطاع تأجير المعدات في الرياض"
+                description="معدات وآليات متاحة للإيجار الشهري داخل منطقة الرياض: حفارات، لودرات، جرافات، ضواغط هواء، ورافعات لمواقع المشاريع والإنشاءات."
+                canonicalUrl="https://www.alam-alaweal.com.sa/services/rental"
+            />
             <section className="rental-hero">
                 <div className="rental-hero-media" aria-hidden="true">
                     <img src="/images/rental/dyna-cargo.jpeg" alt="" />

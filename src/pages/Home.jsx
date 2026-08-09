@@ -1,11 +1,18 @@
 import { Link } from "react-router-dom";
 import ClientsMarquee from "../components/ClientsMarquee";
+import SEO from "../components/SEO";
 
 function Home() {
     const language = localStorage.getItem("language") || "ar";
 
     return (
         <div className="home-page">
+
+            <SEO
+                title="مقاولات عامة وبنية تحتية في السعودية"
+                description="شركة عالم الأوائل للتجارة والمقاولات - شركة سعودية تأسست عام 2013، متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية وأعمال الحفر وفروع التجارة وتأجير المعدات."
+                canonicalUrl="https://www.alam-alaweal.com.sa/"
+            />
 
             {/* Hero Section */}
             <section className="hero">

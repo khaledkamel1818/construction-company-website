@@ -9,7 +9,7 @@ Disallow: /_*
 Disallow: /api/
 
 # خريطة الموقع
-Sitemap: https://alam-alaweal.com.sa/sitemap.xml
+Sitemap: https://www.alam-alaweal.com.sa/sitemap.xml
 
 # Host
-Host: https://alam-alaweal.com.sa
+Host: https://www.alam-alaweal.com.sa

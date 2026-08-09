@@ -10,6 +10,7 @@ import {
     FiUsers
 } from "react-icons/fi";
 import company from "../data/company";
+import SEO from "../components/SEO";
 
 const valueIcons = [
     FiAward,
@@ -59,6 +60,11 @@ function About() {
 
     return (
         <main className="about-page" dir={direction}>
+            <SEO
+                title="من نحن - شركة سعودية منذ 2013"
+                description="تعرف على شركة عالم الأوائل للتجارة والمقاولات، تأسست عام 2013 في الرياض، وتعمل في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية بشراكات استراتيجية مع STC وITC وكير الدولية."
+                canonicalUrl="https://www.alam-alaweal.com.sa/about"
+            />
             <section className="about-hero">
                 <img
                     className="about-hero-image"

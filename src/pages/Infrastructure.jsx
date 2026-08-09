@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import ClientsMarquee from "../components/ClientsMarquee";
+import SEO from "../components/SEO";
 
 const services = [
     {
@@ -47,6 +48,11 @@ function Infrastructure() {
 
     return (
         <main className="infrastructure-page" dir={direction}>
+            <SEO
+                title="البنية التحتية والاتصالات - شبكات الألياف البصرية"
+                description="تنفيذ شبكات الألياف البصرية FTTH وشبكات الاتصالات والجيل الخامس وأعمال الحفر وتمديد الكهرباء والمياه والصرف الصحي للمشاريع السكنية في المملكة العربية السعودية."
+                canonicalUrl="https://www.alam-alaweal.com.sa/services/infrastructure"
+            />
             <section className="infra-prime-hero">
                 <div className="container infra-prime-hero-grid">
                     <div className="infra-prime-title">

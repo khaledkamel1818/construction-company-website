@@ -9,6 +9,7 @@ import {
     FiUsers
 } from "react-icons/fi";
 import company from "../data/company";
+import SEO from "../components/SEO";
 
 function Partners() {
     const language = localStorage.getItem("language") || "ar";
@@ -43,6 +44,11 @@ function Partners() {
 
     return (
         <main className="partners-page" dir={direction}>
+            <SEO
+                title="شركاؤنا الاستراتيجيون"
+                description="شركاء شركة عالم الأوائل للتجارة والمقاولات: شركة الاتصالات السعودية STC، كير الدولية، شركة الاتصالات المتكاملة ITC، وضوئيات، وغيرها من كبرى الشركات الوطنية."
+                canonicalUrl="https://www.alam-alaweal.com.sa/partners"
+            />
             <section className="partners-hero">
                 <img
                     className="partners-hero-image"

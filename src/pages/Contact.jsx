@@ -8,6 +8,7 @@ import {
     FiSend
 } from "react-icons/fi";
 import company from "../data/company";
+import SEO from "../components/SEO";
 
 function Contact() {
     const language = localStorage.getItem("language") || "ar";
@@ -50,6 +51,11 @@ function Contact() {
 
     return (
         <main className="contact-page" dir={direction}>
+            <SEO
+                title="اتصل بنا - الرياض، السعودية"
+                description="تواصل مع شركة عالم الأوائل للتجارة والمقاولات: هاتف وواتساب 0559672075، بريد info@alam-alaweal.com.sa، مقرنا في الرياض بالمملكة العربية السعودية. لطلبات المشاريع والتوريد وتأجير المعدات."
+                canonicalUrl="https://www.alam-alaweal.com.sa/contact"
+            />
             <section className="contact-hero">
                 <img
                     className="contact-hero-image"
