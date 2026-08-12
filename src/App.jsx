@@ -11,6 +11,7 @@ import Infrastructure from "./pages/Infrastructure";
 import Commercial from "./pages/Commercial";
 import CommercialCategory from "./pages/CommercialCategory";
 import Rental from "./pages/Rental";
+import NotFound from "./pages/NotFound";
 import SiteInteractions from "./components/SiteInteractions";
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
                 <Route path="/projects" element={<Projects />} />
                 <Route path="/partners" element={<Partners />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
             </Routes>
             <Footer />
         </BrowserRouter>

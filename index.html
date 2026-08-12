@@ -20,10 +20,36 @@
 
 
     <!--
-        وسوم SEO (العنوان، الوصف، canonical، Open Graph و Twitter) تُدار ديناميكياً
-        عبر مكوّن react-helmet-async (src/components/SEO.jsx) وتُحقن في صفحات
-        HTML الثابتة أثناء الـ prerender — لذلك لا تُكرَّر هنا لتجنّب التكرار.
+        وسوم SEO الافتراضية (Fallback) — تُستخدَم لكل الصفحات في HTML الخام،
+        ثم يستبدلها سكربت generate-static-pages.mjs بوسوم خاصة بكل صفحة عند البناء،
+        كما يحدّثها react-helmet-async ديناميكياً في المتصفح. لذلك لا يُنتَج موقع
+        أبداً بلا title أو description حتى لو فشلت خطوة توليد الصفحات.
     -->
+    <title>شركة عالم الأوائل للتجارة والمقاولات | مقاولات وبنية تحتية</title>
+
+    <meta name="description"
+        content="شركة عالم الأوائل للتجارة والمقاولات - شركة سعودية متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية وأعمال الحفر في المملكة." />
+    <meta name="keywords"
+        content="شركة مقاولات, عالم الأوائل, مقاولات عامة, بنية تحتية, شبكات ألياف بصرية, صيانة مرافق, تأجير معدات, الرياض, السعودية" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.alam-alaweal.com.sa/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:site_name" content="شركة عالم الأوائل للتجارة والمقاولات" />
+    <meta property="og:title" content="شركة عالم الأوائل للتجارة والمقاولات | مقاولات وبنية تحتية" />
+    <meta property="og:description"
+        content="شركة سعودية تأسست عام 2013، متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية وقطاعي التجارة وتأجير المعدات." />
+    <meta property="og:url" content="https://www.alam-alaweal.com.sa/" />
+    <meta property="og:image" content="https://www.alam-alaweal.com.sa/images/projects/hero.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="شركة عالم الأوائل للتجارة والمقاولات | مقاولات وبنية تحتية" />
+    <meta name="twitter:description"
+        content="شركة سعودية تأسست عام 2013، متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية." />
+    <meta name="twitter:image" content="https://www.alam-alaweal.com.sa/images/projects/hero.png" />
 
     <!-- أيقونة الموقع (شعار الشركة) -->
     <link rel="icon" type="image/png" href="/images/clients/logo.png" />

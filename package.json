@@ -4,9 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "prerender": "node scripts/prerender.mjs",
-    "build:prerender": "npm run build && npm run prerender",
+    "build": "vite build && node scripts/generate-static-pages.mjs",
+    "generate-static": "node scripts/generate-static-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -17,8 +16,5 @@
     "react-icons": "^5.7.0",
     "react-router-dom": "^7.11.0",
     "vite": "latest"
-  },
-  "devDependencies": {
-    "playwright": "^1.62.1"
   }
 }

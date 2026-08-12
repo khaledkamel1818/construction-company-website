@@ -8,11 +8,8 @@ RUN npm install
 
 COPY . .
 
-# تثبيت Chromium وملحقاته (مطلوب لعملية prerender)
-RUN npx playwright install --with-deps chromium
-
-# بناء التطبيق ثم تحويل كل الصفحات إلى HTML ثابت للـ SEO
-RUN npm run build:prerender
+# بناء التطبيق ثم توليد صفحات HTML ثابتة مع وسوم SEO فريدة لكل Route
+RUN npm run build
 
 
 FROM nginx:alpine

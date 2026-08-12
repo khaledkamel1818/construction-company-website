@@ -10,6 +10,3 @@ Disallow: /api/
 
 # خريطة الموقع
 Sitemap: https://www.alam-alaweal.com.sa/sitemap.xml
-
-# Host
-Host: https://www.alam-alaweal.com.sa
