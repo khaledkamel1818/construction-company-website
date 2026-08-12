@@ -1,4 +1,4 @@
-FROM node:20-alpine AS build
+FROM node:20 AS build
 
 WORKDIR /app
 
@@ -8,7 +8,11 @@ RUN npm install
 
 COPY . .
 
-RUN npm run build
+# تثبيت Chromium وملحقاته (مطلوب لعملية prerender)
+RUN npx playwright install --with-deps chromium
+
+# بناء التطبيق ثم تحويل كل الصفحات إلى HTML ثابت للـ SEO
+RUN npm run build:prerender
 
 
 FROM nginx:alpine

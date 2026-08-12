@@ -20,7 +20,7 @@ export default function SEO({
     noindex = false,
 }) {
     const pageTitle = title
-        ? `${title} | ${company.nameAr}`
+        ? `${title} | ${company.shortNameAr}`
         : defaultTitle;
     const pageDescription = description || defaultDescription;
     const pageKeywords = keywords || defaultKeywords;
@@ -76,7 +76,7 @@ export default function SEO({
                                       "@type": "ListItem",
                                       position: 2,
                                       name: (title || company.shortNameAr).replace(
-                                          ` | ${company.nameAr}`,
+                                          ` | ${company.shortNameAr}`,
                                           ""
                                       ),
                                       item: pageUrl,
