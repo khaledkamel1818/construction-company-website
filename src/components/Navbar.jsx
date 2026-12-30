@@ -15,7 +15,6 @@ function Navbar() {
     const dropdownTimeout = useRef(null);
     const isHoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // إغلاق القائمة عند تغيير اللغة
     useEffect(() => {
         setMobileMenu(false);
         setOpenDropdown(null);
@@ -25,7 +24,6 @@ function Navbar() {
         const handleClickOutside = (e) => {
             if (!headerRef.current) return;
 
-            // إغلاق القائمة المنسدلة إذا نقر المستخدم خارج الهيدر
             if (!headerRef.current.contains(e.target)) {
                 setOpenDropdown(null);
                 setMobileMenu(false);
@@ -81,7 +79,6 @@ function Navbar() {
         }, 150);
     };
 
-    // تنظيف التايمر عند إلغاء التركيب
     useEffect(() => {
         return () => {
             if (dropdownTimeout.current) {
@@ -109,7 +106,6 @@ function Navbar() {
                     </div>
                 </Link>
 
-                {/* زر القائمة للهواتف */}
                 <button 
                     className="mobile-menu-btn"
                     onClick={() => {

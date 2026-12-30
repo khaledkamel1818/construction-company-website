@@ -1,28 +1,4 @@
-/******************************************************************************
- *
- * اسم الملف:
- * main.css
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * ملف التصميم الرئيسي للموقع.
- *
- * الهوية:
- * - شركة عالم الأوائل للتجارة والمقاولات
- * - تصميم احترافي حديث 2026
- * - دعم RTL
- *
- *****************************************************************************/
-
-
-/*======================================================
-المتغيرات العامة - CSS Variables
-======================================================*/
-
 :root{
-    /* الألوان الأساسية */
     --primary-color:#0B2A4A;
     --primary-light:#1a3d66;
     --secondary-color:#0F6E3E;
@@ -30,33 +6,24 @@
     --accent-color:#E08A1E;
     --accent-light:#f09b2a;
     
-    /* الألوان الثانوية */
     --light-bg:#F5F7F6;
     --dark-text:#222222;
     --white:#ffffff;
     
-    /* التدرجات اللونية */
     --gradient-primary:linear-gradient(135deg, #0B2A4A, #1a3d66);
     --gradient-accent:linear-gradient(135deg, #E08A1E, #f09b2a);
     --gradient-success:linear-gradient(135deg, #0F6E3E, #15a055);
     
-    /* الظلال */
     --shadow-sm:0 2px 10px rgba(0,0,0,0.05);
     --shadow-md:0 5px 20px rgba(0,0,0,0.08);
     --shadow-lg:0 10px 30px rgba(0,0,0,0.12);
     --shadow-xl:0 15px 40px rgba(0,0,0,0.15);
     
-    /* نصف قطر الحديد */
     --border-radius-sm:8px;
     --border-radius-md:12px;
     --border-radius-lg:16px;
     --border-radius-xl:20px;
 }
-
-
-/*======================================================
-إعادة تعيين القواعد العامة
-======================================================*/
 
 *{
     margin:0;
@@ -76,13 +43,11 @@ body{
     overflow-x:hidden;
 }
 
-/* العربية */
 html[dir="rtl"] body{
     direction:rtl;
     text-align:right;
 }
 
-/* الإنجليزية */
 html[dir="ltr"] body{
     direction:ltr;
     text-align:left;
@@ -101,11 +66,6 @@ a{
 ul{
     list-style:none;
 }
-
-
-/*======================================================
-الحاوي الرئيسي
-======================================================*/
 
 .section-container{
     width:min(90%,1300px);
@@ -132,11 +92,6 @@ section h2{
     color:#666;
     font-size:18px;
 }
-
-
-/*======================================================
-الهيدر - Navbar
-======================================================*/
 
 .main-header{
     position:sticky;
@@ -236,10 +191,6 @@ section h2{
     width:100%;
 }
 
-/* ======================================================
-   القوائم المنسدلة - Dropdown Menu
-   ====================================================== */
-
 .nav-item{
     position:relative;
 }
@@ -275,7 +226,6 @@ section h2{
     width:100%;
 }
 
-/* زر القائمة المنسدلة */
 .dropdown-toggle{
     background:none;
     border:none;
@@ -296,7 +246,6 @@ section h2{
     color:#E08A1E;
 }
 
-/* سهم القائمة المنسدلة */
 .dropdown-arrow{
     width:16px;
     height:16px;
@@ -328,7 +277,6 @@ section h2{
     transform:rotate(180deg);
 }
 
-/* القائمة المنسدلة - تصميم متطور */
 .dropdown-menu{
     position:absolute;
     top:calc(100% + 12px);
@@ -346,7 +294,6 @@ section h2{
     border:1px solid rgba(255,255,255,0.08);
 }
 
-/* السهم المثلث فوق القائمة */
 .dropdown-menu::before{
     content:"";
     position:absolute;
@@ -370,7 +317,6 @@ section h2{
     left:35px;
 }
 
-/* اظهار القائمة عند تمرير الماوس */
 .nav-item:hover .dropdown-menu,
 .nav-item:focus-within .dropdown-menu,
 .dropdown-menu.open{
@@ -379,7 +325,6 @@ section h2{
     transform:translateY(0) scale(1);
 }
 
-/* عناصر القائمة المنسدلة - تصميم محسن */
 .dropdown-item{
     display:flex;
     align-items:center;
@@ -400,7 +345,6 @@ section h2{
     background:rgba(224,138,30,.2);
 }
 
-/* أيقونة كل عنصر */
 .dropdown-item::before{
     content:"";
     display:inline-flex;
@@ -415,7 +359,6 @@ section h2{
     transition:all 0.3s ease;
 }
 
-/* أيقونات مختلفة لكل قطاع */
 .dropdown-item[href*="infrastructure"]::before{
     content:"🏗️";
     background:rgba(255,255,255,0.12);
@@ -431,7 +374,6 @@ section h2{
     background:rgba(15,110,62,0.2);
 }
 
-/* تأثير hover على العناصر */
 .dropdown-item:hover{
     background:rgba(224,138,30,0.15);
     color:#E08A1E;
@@ -442,13 +384,11 @@ section h2{
     transform:translateX(5px);
 }
 
-/* تغيير لون الأيقونة عند hover */
 .dropdown-item:hover::before{
     background:rgba(255,255,255,0.2);
     transform:scale(1.1);
 }
 
-/* خط فاصل بين العناصر */
 .dropdown-item:not(:last-child){
     border-bottom:1px solid rgba(255,255,255,0.08);
     margin-bottom:2px;
@@ -457,10 +397,6 @@ section h2{
 .dropdown-item:not(:last-child):hover{
     border-bottom-color:rgba(224,138,30,0.2);
 }
-
-/* ======================================================
-   Mobile Dropdown - للهواتف
-   ====================================================== */
 
 @media (max-width:1024px){
     .has-dropdown{
@@ -555,11 +491,6 @@ section h2{
     box-shadow:0 8px 25px rgba(15,110,62,0.3);
 }
 
-
-/*======================================================
-Hero
-======================================================*/
-
 .hero{
     min-height:700px;
     display:flex;
@@ -593,7 +524,6 @@ Hero
     position:relative;
     z-index:2;
 }
-/* اللغة العربية */
 html[lang="ar"] .hero-content{
     direction:rtl;
     text-align:right;
@@ -601,7 +531,6 @@ html[lang="ar"] .hero-content{
     margin-left:0;
 }
 
-/* اللغة الإنجليزية */
 html[lang="en"] .hero-content{
     direction:ltr;
     text-align:left;
@@ -676,10 +605,6 @@ html[lang="ar"] .hero-actions{
     transform:translateY(-3px);
 }
 
-/*======================================================
-قسم عن الشركة - About
-======================================================*/
-
 .about-section{
     background:
         #f8f9fb,
@@ -729,11 +654,6 @@ html[lang="ar"] .hero-actions{
     border-radius:16px;
     box-shadow:0 15px 40px rgba(0,0,0,.12);
 }
-
-
-/*======================================================
-قسم الخدمات - Services
-======================================================*/
 
 .services-section{
     background:
@@ -801,11 +721,6 @@ html[lang="ar"] .hero-actions{
     font-size:16px;
 }
 
-
-/*======================================================
-أرقام الشركة - Statistics
-======================================================*/
-
 .numbers-section{
     width:100%;
     padding:80px 8%;
@@ -857,11 +772,6 @@ html[lang="ar"] .hero-actions{
     font-size:18px;
     font-weight:600;
 }
-
-
-/*======================================================
-قسم المشاريع - Projects
-======================================================*/
 
 .projects-section{
     background:
@@ -939,11 +849,6 @@ html[lang="ar"] .hero-actions{
     color:#0B2A4A;
 }
 
-
-/*================================================
-قسم الاتصال - Contact Banner
-======================================================*/
-
 .contact-section{
     background:linear-gradient(135deg, #c1c7cc, #123b63);
     color:#ffffff;
@@ -965,11 +870,6 @@ html[lang="ar"] .hero-actions{
     margin-bottom:35px;
 }
 
-
-/*======================================================
-الفوتر - Footer
-======================================================*/
-
 .main-footer{
     background:linear-gradient(145deg, #071426 0%, #10283a 52%, #142d31 100%);
     color:#ffffff;
@@ -977,7 +877,6 @@ html[lang="ar"] .hero-actions{
     position:relative;
     overflow:hidden;
 }
-
 
 .footer-content{
     display:grid;
@@ -1108,11 +1007,6 @@ html[lang="ar"] .hero-actions{
     font-size:15px;
 }
 
-
-/*======================================================
-الاستعارات المتجاوبة - Responsive
-======================================================*/
-
 @media (max-width:1100px){
     .hero-content{
         width:100%;
@@ -1200,20 +1094,12 @@ html[lang="ar"] .hero-actions{
     }
 }
 
-
-/*======================================================
-تأثيرات الظهور والتفاعل - Animations & Interactions
-======================================================*/
-
 .card,
 .project-box,
 .number-box{
     animation:none;
 }
 
-/* ===== تأثيرات hover متطورة ===== */
-
-/* بطاقات الخدمات */
 .card{
     position:relative;
     isolation:isolate;
@@ -1240,7 +1126,6 @@ html[lang="ar"] .hero-actions{
     box-shadow:0 20px 50px rgba(0,0,0,.15);
 }
 
-/* بطاقات المشاريع */
 .project-box{
     position:relative;
     isolation:isolate;
@@ -1271,7 +1156,6 @@ html[lang="ar"] .hero-actions{
     transform:scale(1.08);
 }
 
-/* أرقام الشركة */
 .number-box{
     transition:transform .35s ease,background .35s ease,border-color .35s ease;
 }
@@ -1291,7 +1175,6 @@ html[lang="ar"] .hero-actions{
     50%{transform:scale(1.15);}
 }
 
-/* أيقونة الخدمة */
 .service-icon{
     display:inline-block;
     font-size:48px;
@@ -1313,7 +1196,6 @@ html[lang="ar"] .hero-actions{
     }
 }
 
-/* تأثير تموج على الأزرار */
 .btn-primary,
 .btn-secondary,
 .contact-button{
@@ -1343,7 +1225,6 @@ html[lang="ar"] .hero-actions{
     height:300px;
 }
 
-/* تأثير ظهور الصفحة */
 @keyframes pageEnter{
     from{
         opacity:0;
@@ -1367,7 +1248,6 @@ html[lang="ar"] .hero-actions{
     animation:pageEnter .8s cubic-bezier(.22,1,.36,1) .3s both;
 }
 
-/* تأثير hover على روابط الفوتر */
 .footer-links a{
     position:relative;
     padding-inline-start:0;
@@ -1393,10 +1273,6 @@ html[lang="ar"] .hero-actions{
 .footer-links a:hover::before{
     width:8px;
 }
-
-/*======================================================
-تفاعل الموقع العام
-======================================================*/
 
 .site-scroll-progress{
     position:fixed;
@@ -1519,11 +1395,6 @@ select:focus-visible{
     }
 }
 
-
-/*======================================================
-الشريط الجانبي - Scroll Bar
-======================================================*/
-
 ::-webkit-scrollbar{
     width:10px;
 }
@@ -1540,11 +1411,6 @@ select:focus-visible{
 ::-webkit-scrollbar-thumb:hover{
     background:#E08A1E;
 }
-
-
-/*======================================================
-الدعم اللغوي - LTR Support
-======================================================*/
 
 [dir="ltr"]{
     direction:ltr;
@@ -1599,10 +1465,6 @@ select:focus-visible{
         justify-content:center;
     }
 }
-
-/*======================================================
-زر تغيير اللغة - Language Switcher
-======================================================*/
 
 .language-switcher{
     display:flex;

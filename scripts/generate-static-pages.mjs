@@ -1,23 +1,3 @@
-/******************************************************************************
- *
- * scripts/generate-static-pages.mjs
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * توليد صفحات HTML ثابتة لكل Route مع وسوم SEO فريدة (title/description/
- * canonical/Open Graph/Twitter) دون الحاجة إلى متصفح أو تشغيل JavaScript.
- *
- * يقرأ dist/index.html (الذي يحتوي وسوم SEO الافتراضية) وينسخه لكل Route مع
- * استبدال الوسوم الافتراضية بوسوم خاصة بالصفحة من src/data/seoMeta.js.
- *
- * النتيجة: زاحف جوجل يتلقى عنوانًا ووصفًا وcanonical فريدًا لكل صفحة مباشرة
- * من HTML الخام. محتوى الصفحة (النص الأساسي) يظل يعرض عبر JavaScript، وهو ما
- * يفهرسه جوجل عند تنفيذه للجافاسكربت.
- *
- *****************************************************************************/
-
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { constants } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -102,10 +82,10 @@ async function main() {
 
         await mkdir(dirname(target), { recursive: true });
         await writeFile(target, html, "utf8");
-        console.log(`✓ ${route}  ->  ${rel}`);
+        console.log(`${route}  ->  ${rel}`);
     }
 
-    console.log("\nاكتمل توليد الصفحات الثابتة بنجاح ✔");
+    console.log("\nاكتمل توليد الصفحات الثابتة بنجاح");
 }
 
 main().catch((err) => {

@@ -8,13 +8,10 @@ RUN npm install
 
 COPY . .
 
-# بناء التطبيق ثم توليد صفحات HTML ثابتة مع وسوم SEO فريدة لكل Route
 RUN npm run build
-
 
 FROM nginx:alpine
 
-# Copy custom Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 WORKDIR /usr/share/nginx/html

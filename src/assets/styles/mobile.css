@@ -1,8 +1,3 @@
-/*======================================================
-Mobile Responsive Styles
-======================================================*/
-
-/* Mobile Menu - Hamburger */
 .mobile-menu-btn{
     display:none;
     background:none;
@@ -57,7 +52,6 @@ Mobile Responsive Styles
     gap:15px;
 }
 
-/* Mobile Menu Active */
 @media (max-width:1024px){
     .mobile-menu-btn{
         display:block;
@@ -160,7 +154,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Improvements - 480px */
 @media (max-width:480px){
     .hero{
         min-height:450px !important;
@@ -260,7 +253,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Improvements - 375px (iPhone SE) */
 @media (max-width:375px){
     .hero{
         min-height:400px !important;
@@ -284,7 +276,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Clients Marquee */
 @media (max-width:768px){
     .client-logo{
         width:140px;
@@ -315,7 +306,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile About Page */
 @media (max-width:480px){
     .history-stats{
         grid-template-columns:1fr 1fr;
@@ -345,7 +335,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Contact Page */
 @media (max-width:480px){
     .contact-grid{
         grid-template-columns:1fr !important;
@@ -367,7 +356,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Services Page */
 @media (max-width:480px){
     .services-grid{
         grid-template-columns:1fr !important;
@@ -386,7 +374,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Partners Page */
 @media (max-width:480px){
     .partners-grid{
         grid-template-columns:1fr !important;
@@ -397,7 +384,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Form Inputs */
 @media (max-width:480px){
     .contact-form input,
     .contact-form textarea{
@@ -411,7 +397,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Typography */
 @media (max-width:480px){
     section h2{
         font-size:28px !important;
@@ -430,7 +415,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Touch Improvements */
 @media (max-width:768px){
     .btn-primary,
     .btn-secondary,
@@ -445,7 +429,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Mobile Footer Logo */
 @media (max-width:480px){
     .footer-logo{
         width:72px;
@@ -454,7 +437,6 @@ Mobile Responsive Styles
     }
 }
 
-/* Infrastructure and projects pages */
 @media(max-width:768px){
     .infra-header{
         padding:88px 0;

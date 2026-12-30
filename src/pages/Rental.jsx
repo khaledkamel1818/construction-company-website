@@ -10,7 +10,6 @@ function Rental() {
     const phoneLink = company.phone.replace(/\s/g, "");
     const [activeCategory, setActiveCategory] = useState("all");
 
-    // Get unique categories
     const categories = [
         { id: "all", nameAr: "الكل", nameEn: "All" },
         ...equipment
@@ -22,7 +21,6 @@ function Rental() {
             }))
     ];
 
-    // Filter equipment by category
     const filteredEquipment =
         activeCategory === "all"
             ? equipment
@@ -63,7 +61,6 @@ function Rental() {
                 </div>
             </section>
 
-            {/* Category Filter */}
             <section className="rental-filter-section" id="rental-equipment">
                 <div className="container">
                     <div className="rental-categories">
@@ -80,7 +77,6 @@ function Rental() {
                 </div>
             </section>
 
-            {/* Equipment Grid */}
             <section className="rental-grid-section">
                 <div className="container">
                     <div className="rental-grid">

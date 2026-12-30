@@ -1,9 +1,5 @@
 const services = [
 
-    // ====================================================================
-    // فرع المقاولات
-    // ====================================================================
-
     {
         id: 1,
         division: "contracting",
@@ -19,7 +15,6 @@ const services = [
             "Execution of telecommunications network and infrastructure projects for government and private sectors.",
 
         image: "/images/projects/infra-telecom-v2.png",
-        icon: "📡",
         featuresAr: ["شبكات اتصالات متكاملة", "بنية تحتية رقمية", "شراكة مع STC و ITC"],
         featuresEn: ["Integrated telecom networks", "Digital infrastructure", "Partnership with STC & ITC"]
     },
@@ -39,7 +34,6 @@ const services = [
             "Implementation of infrastructure works for residential complexes and projects.",
 
         image: "/images/projects/infra-residential-v2.png",
-        icon: "🏗️",
         featuresAr: ["مجمعات سكنية متكاملة", "شبكات خدمات أرضية", "استدامة وجودة تنفيذ"],
         featuresEn: ["Integrated residential complexes", "Ground service networks", "Sustainability & quality execution"]
     },
@@ -59,7 +53,6 @@ const services = [
             "Execution of excavation works for electricity, water, sewage and flood drainage.",
 
         image: "/images/projects/hero-earthworks.png",
-        icon: "⚡",
         featuresAr: ["حفر للكهرباء والمياه", "شبكات صرف صحي وسيول", "تمديدات الخدمات العامة"],
         featuresEn: ["Excavation for electricity & water", "Sewage & drainage networks", "Public utilities extensions"]
     },
@@ -79,14 +72,9 @@ const services = [
             "Implementation of fiber optic network projects for residential and commercial developments.",
 
         image: "/images/projects/infra-fiber-v2.png",
-        icon: "🌐",
         featuresAr: ["توصيل الألياف للمنازل", "شبكات اتصال حديثة", "تقنيات الجيل الخامس"],
         featuresEn: ["Fiber to home", "Modern communication networks", "5G technologies"]
     },
-
-    // ====================================================================
-    // فرع التجارة والمبيعات
-    // ====================================================================
 
     {
         id: 5,
@@ -103,7 +91,6 @@ const services = [
             "Supply of desktop computers and laptops from leading global brands.",
 
         image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
-        icon: "💻",
         featuresAr: ["أجهزة مكتبية ومحمولة", "ماركات عالمية معتمدة", "دعم فني وضمان"],
         featuresEn: ["Desktop & mobile devices", "Certified global brands", "Technical support & warranty"]
     },
@@ -123,7 +110,6 @@ const services = [
             "Supply of printers, ink, toner and printer spare parts.",
 
         image: "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=600&h=400&fit=crop",
-        icon: "🖨️",
         featuresAr: ["طابعات متعددة الاستخدامات", "أحبار وقطع غيار أصلية", "صيانة دورية"],
         featuresEn: ["Multi-purpose printers", "Original ink & spare parts", "Periodic maintenance"]
     },
@@ -143,7 +129,6 @@ const services = [
             "Supply of all types of office equipment and supplies for facilities.",
 
         image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
-        icon: "📋",
         featuresAr: ["تجهيز مكاتب متكامل", "مستلزمات عمل متنوعة", "أجهزة عرض واجتماعات"],
         featuresEn: ["Complete office setup", "Diverse work supplies", "Presentation & meeting devices"]
     },
@@ -163,7 +148,6 @@ const services = [
             "Comprehensive maintenance services for IT equipment and technical infrastructure.",
 
         image: "https://images.unsplash.com/photo-1581092921461-7031e3f4dac6?w=600&h=400&fit=crop",
-        icon: "🔧",
         featuresAr: ["صيانة شاملة للأجهزة", "دعم فني للشبكات", "استشارات تقنية"],
         featuresEn: ["Comprehensive device maintenance", "Network technical support", "Technical consulting"]
     }

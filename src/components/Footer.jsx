@@ -1,46 +1,10 @@
-/******************************************************************************
- *
- * اسم الملف:
- * Footer.jsx
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * مكوّن الفوتر الرئيسي للموقع.
- *
- * يحتوي على:
- * - معلومات عن الشركة
- * - الروابط السريعة
- * - معلومات الاتصال
- * - حقوق النشر
- *
- *****************************************************************************/
-
-
 import { Link } from "react-router-dom";
 import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import company from "../data/company";
 
-
-/******************************************************************************
- *
- * مكوّن الفوتر
- * =============================================================================
- *
- * يقوم بـ:
- * 1. عرض معلومات الشركة
- * 2. عرض الروابط السريعة
- * 3. عرض معلومات الاتصال
- * 4. عرض حقوق النشر
- *
- *****************************************************************************/
-
 function Footer() {
-    // الحصول على السنة الحالية
     const currentYear = new Date().getFullYear();
-    
-    // استرجاع اللغة المحفوظة أو استخدام العربية كافتراضية
+
     const language = localStorage.getItem("language") || "ar";
     const isArabic = language === "ar";
     const direction = isArabic ? "rtl" : "ltr";
@@ -50,13 +14,8 @@ function Footer() {
     return (
         <footer className="main-footer" dir={direction}>
             <div className="footer-content">
-                {/* معلومات عن الشركة */}
                 <div className="footer-about">
-                    <img
-                        src="/images/clients/logo.png"
-                        alt={companyName}
-                        className="footer-logo"
-                    />
+                    <img src="/images/clients/logo.png" alt={companyName} className="footer-logo" />
                     <h3>{companyName}</h3>
                     <p>
                         {isArabic
@@ -65,25 +24,29 @@ function Footer() {
                     </p>
                 </div>
 
-                {/* الروابط السريعة */}
                 <div className="footer-links">
-                    <h3>
-                        {isArabic ? "روابط سريعة" : "Quick Links"}
-                    </h3>
+                    <h3>{isArabic ? "روابط سريعة" : "Quick Links"}</h3>
                     <ul>
-                        <li><Link to="/">{isArabic ? "الرئيسية" : "Home"}</Link></li>
-                        <li><Link to="/about">{isArabic ? "من نحن" : "About Us"}</Link></li>
-                        <li><Link to="/services">{isArabic ? "خدماتنا" : "Our Services"}</Link></li>
-                        <li><Link to="/projects">{isArabic ? "مشاريعنا" : "Projects"}</Link></li>
-                        <li><Link to="/contact">{isArabic ? "تواصل معنا" : "Contact Us"}</Link></li>
+                        <li>
+                            <Link to="/">{isArabic ? "الرئيسية" : "Home"}</Link>
+                        </li>
+                        <li>
+                            <Link to="/about">{isArabic ? "من نحن" : "About Us"}</Link>
+                        </li>
+                        <li>
+                            <Link to="/services">{isArabic ? "خدماتنا" : "Our Services"}</Link>
+                        </li>
+                        <li>
+                            <Link to="/projects">{isArabic ? "مشاريعنا" : "Projects"}</Link>
+                        </li>
+                        <li>
+                            <Link to="/contact">{isArabic ? "تواصل معنا" : "Contact Us"}</Link>
+                        </li>
                     </ul>
                 </div>
 
-                {/* معلومات الاتصال */}
                 <div className="footer-contact">
-                    <h3>
-                        {isArabic ? "تواصل معنا" : "Contact Us"}
-                    </h3>
+                    <h3>{isArabic ? "تواصل معنا" : "Contact Us"}</h3>
                     <p className="footer-contact-line">
                         <FiMapPin aria-hidden="true" />
                         <span>{isArabic ? company.addressAr : company.addressEn}</span>
@@ -110,17 +73,13 @@ function Footer() {
                     </p>
                     <p className="footer-contact-line">
                         <FiMail aria-hidden="true" />
-                        <a
-                            className="footer-contact-value email-address"
-                            href={`mailto:${company.email}`}
-                        >
+                        <a className="footer-contact-value email-address" href={`mailto:${company.email}`}>
                             {company.email}
                         </a>
                     </p>
                 </div>
             </div>
 
-            {/* حقوق النشر */}
             <div className="footer-bottom">
                 <p>
                     © {currentYear} {companyName}. {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
@@ -129,12 +88,5 @@ function Footer() {
         </footer>
     );
 }
-
-
-/******************************************************************************
- *
- * تصدير المكوّن
- *
- *****************************************************************************/
 
 export default Footer;

@@ -1,7 +1,6 @@
 import "../assets/styles/clients-marquee.css";
 import company from "../data/company";
 
-
 function ClientsMarquee() {
     const language = localStorage.getItem("language") || "ar";
     const clients = company.clients;
@@ -29,6 +28,5 @@ function ClientsMarquee() {
         </section>
     );
 }
-
 
 export default ClientsMarquee;

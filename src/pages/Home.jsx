@@ -14,7 +14,6 @@ function Home() {
                 canonicalUrl="https://www.alam-alaweal.com.sa/"
             />
 
-            {/* Hero Section */}
             <section className="hero">
                 <div className="hero-overlay"></div>
                 <div className="hero-content">
@@ -39,7 +38,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* About Section */}
             <section className="about-section">
                 <div className="section-container">
                     <h2>{language === "ar" ? "من نحن" : "About Us"}</h2>
@@ -63,7 +61,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Services Section */}
             <section className="services-section">
                 <div className="section-container">
                     <h2>{language === "ar" ? "خدماتنا" : "Our Services"}</h2>
@@ -97,7 +94,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Numbers Section */}
             <section className="numbers-section">
                 <div className="number-box">
                     <strong>2013</strong>
@@ -117,7 +113,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Projects Section */}
             <section className="projects-section">
                 <div className="section-container">
                     <h2>{language === "ar" ? "مشاريعنا" : "Our Projects"}</h2>
@@ -153,8 +148,6 @@ function Home() {
             </section>
 
             <ClientsMarquee />
-
-            
 
         </div>
     );

@@ -6,7 +6,6 @@
 
 }
 
-
 .clients-section h2{
 
     text-align:center;
@@ -16,8 +15,6 @@
 
 }
 
-
-
 .clients-marquee{
 
     width:100%;
@@ -25,8 +22,6 @@
     direction:ltr;
 
 }
-
-
 
 .clients-track{
 
@@ -39,15 +34,11 @@
 
 }
 
-
-
 .clients-track:hover{
 
     animation-play-state:paused;
 
 }
-
-
 
 .client-logo{
 
@@ -71,8 +62,6 @@
 
 }
 
-
-
 .client-logo img{
 
     width:150px;
@@ -86,18 +75,12 @@
 
 }
 
-
-
 .client-logo:hover img{
 
     opacity:1;
     transform:scale(1.08);
 
 }
-
-
-
-/* حركة لا نهائية */
 
 @keyframes moveClients{
 
@@ -107,7 +90,6 @@
 
     }
 
-
     to{
 
         transform:translateX(-50%);
@@ -116,12 +98,7 @@
 
 }
 
-
-
-/* الجوال */
-
 @media(max-width:768px){
-
 
     .client-logo{
 
@@ -131,7 +108,6 @@
 
     }
 
-
     .client-logo img{
 
         width:110px;
@@ -139,11 +115,9 @@
 
     }
 
-
 }
 
 @media(max-width:480px){
-
 
     .client-logo{
 
@@ -153,7 +127,6 @@
 
     }
 
-
     .client-logo img{
 
         width:90px;
@@ -161,12 +134,10 @@
 
     }
 
-
     .clients-section h2{
 
         font-size:28px;
 
     }
-
 
 }

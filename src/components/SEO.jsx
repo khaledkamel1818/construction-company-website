@@ -40,7 +40,6 @@ export default function SEO({
             )}
             <link rel="canonical" href={pageUrl} />
 
-            {/* Open Graph */}
             <meta property="og:type" content={ogType} />
             <meta property="og:locale" content={lang === "ar" ? "ar_SA" : "en_US"} />
             <meta property="og:title" content={pageTitle} />
@@ -52,13 +51,11 @@ export default function SEO({
             <meta property="og:image:height" content="630" />
             <meta property="og:image:alt" content={pageTitle} />
 
-            {/* Twitter Card */}
             <meta name="twitter:card" content="summary_large_image" />
             <meta name="twitter:title" content={pageTitle} />
             <meta name="twitter:description" content={pageDescription} />
             <meta name="twitter:image" content={pageImage} />
 
-            {/* JSON-LD BreadcrumbList */}
             <script type="application/ld+json">
                 {JSON.stringify({
                     "@context": "https://schema.org",

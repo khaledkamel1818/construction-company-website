@@ -1,27 +1,3 @@
-/******************************************************************************
- *
- * اسم الملف:
- * pages.css
- *
- * =============================================================================
- * وظيفة الملف:
- * =============================================================================
- *
- * أنماط الصفحات الداخلية للموقع.
- *
- * الصفحات:
- * - About Page (الصفحة عن الشركة)
- * - Services Page (صفحة الخدمات)
- * - Contact Page (صفحة الاتصال)
- * - Partners Page (صفحة الشركاء)
- *
- *****************************************************************************/
-
-
-/*======================================================
-حاوي الصفحات
-======================================================*/
-
 .container{
     width:min(90%,1200px);
     margin:0 auto;
@@ -45,10 +21,6 @@
 .page-header .section-description{
     color:#d0d7df;
 }
-
-/*======================================================
-صفحة المشاريع - Projects Page
-======================================================*/
 
 .projects-hero{
     position:relative;
@@ -784,10 +756,6 @@
     }
 }
 
-/*======================================================
-قسم القيم - Values Section
-======================================================*/
-
 .values-section{
     padding:70px 0;
     background:#f8f9fb;
@@ -825,11 +793,6 @@
     box-shadow:0 10px 30px rgba(0,0,0,.1);
 }
 
-
-/*======================================================
-قسم المهمة - Mission Section
-======================================================*/
-
 .mission-section{
     padding:70px 0;
     background:#ffffff;
@@ -853,11 +816,6 @@
     font-size:16px;
     line-height:2;
 }
-
-
-/*======================================================
-صفحة الاتصال - Contact Page
-======================================================*/
 
 .contact-page{
     --contact-ink:#0b2a4a;
@@ -1454,11 +1412,6 @@
         border-top:0;
     }
 }
-
-
-/*======================================================
-صفحة عن الشركة - About Page
-======================================================*/
 
 .about-page{
     --about-ink:#0b2a4a;
@@ -2057,11 +2010,6 @@
     height:72px;
     object-fit:contain;
 }
-
-
-/*======================================================
-صفحة الخدمات - Services Page
-======================================================*/
 
 .services-page{
     --services-ink:#0b2a4a;
@@ -2913,11 +2861,6 @@
     }
 }
 
-
-/*======================================================
-صفحة الشركاء - Partners Page
-======================================================*/
-
 .partners-page{
     --partners-ink:#0b2a4a;
     --partners-accent:#e08a1e;
@@ -3532,11 +3475,6 @@
     }
 }
 
-
-/*======================================================
-الاستعارات المتجاوبة - Responsive
-======================================================*/
-
 @media(max-width:768px){
     .about-grid,
     .mission-grid,
@@ -3768,16 +3706,10 @@
     }
 }
 
-
-/*======================================================
-صفحة البنية التحتية - Infrastructure Page
-======================================================*/
-
 .infrastructure-page{
     min-height:100vh;
 }
 
-/* Header */
 .infra-header{
     background:
         linear-gradient(90deg, rgba(7,20,32,.88), rgba(11,42,74,.56)),
@@ -3815,7 +3747,6 @@
     line-height:1.8;
 }
 
-/* Stats Bar */
 .infra-bar{
     background:#ffffff;
     padding:30px 0;
@@ -3865,7 +3796,6 @@
     font-weight:600;
 }
 
-/* Services Grid */
 .infra-grid-section{
     padding:80px 0;
     background:#f8f9fb;
@@ -4001,7 +3931,6 @@
     transform:translateX(4px);
 }
 
-/* Banner */
 .infra-banner{
     background:linear-gradient(135deg, #0B2A4A, #1a3d66);
     padding:70px 0;
@@ -4037,7 +3966,6 @@
     color:#ffffff;
 }
 
-/* Prime-inspired infrastructure layout */
 .infra-prime-hero{
     background:#ffffff;
     padding:88px 0 64px;
@@ -4605,11 +4533,6 @@
     }
 }
 
-
-/* ======================================================
-   صفحة القطاع التجاري - Commercial Page
-   ====================================================== */
-
 .commercial-page{min-height:100vh;}
 .comm-header{
     background:linear-gradient(135deg,#0B2A4A,#1a3d66);
@@ -4669,7 +4592,6 @@
     .comm-brand-item{padding:12px 25px;font-size:15px;}
 }
 
-/* Refined commercial sector */
 .trade-hero{
     background:#ffffff;
     padding:82px 0;
@@ -5198,15 +5120,6 @@
     }
 }
 
-
-/* ======================================================
-   Infrastructure Page Responsive
-   ====================================================== */
-
-/* ======================================================
-   صفحة قطاع التاجير - Rental Page
-   ====================================================== */
-
 .rental-page{
     min-height:100vh;
 }
@@ -5349,7 +5262,6 @@
     font-weight:700;
 }
 
-/* Stats Bar */
 .rental-bar{
     background:#ffffff;
     padding:30px 0;
@@ -5384,7 +5296,6 @@
     border-right:none;
 }
 
-/* Category Filter */
 .rental-filter-section{
     padding:30px 0;
     background:#f8f9fb;
@@ -5422,7 +5333,6 @@
     color:#ffffff;
 }
 
-/* Equipment Grid */
 .rental-grid-section{
     padding:60px 0;
     background:#f8f9fb;
@@ -5686,7 +5596,6 @@
     background:#E08A1E;
 }
 
-/* Banner */
 .rental-banner{
     background:linear-gradient(135deg,#0B2A4A,#1a3d66);
     padding:70px 0;
@@ -5749,7 +5658,6 @@
     box-shadow:none;
 }
 
-/* Rental Page Responsive */
 @media(max-width:992px){
     .rental-grid{
         grid-template-columns:repeat(2,1fr);
@@ -5864,7 +5772,6 @@
     }
 }
 
-/* Rental: tablet and mobile refinement */
 @media(max-width:1024px){
     .rental-filter-section{
         position:sticky;
@@ -6207,10 +6114,6 @@
         font-size:26px;
     }
 }
-
-/* ======================================================
-   Commercial Catalog
-   ====================================================== */
 
 .trade-catalog{
     padding:84px 0;
