@@ -47,8 +47,8 @@ function Projects() {
     return (
         <main className="projects-page" dir={direction}>
             <SEO
-                title="مشاريعنا - اتصالات وبنية تحتية"
-                description="مشاريع شركة عالم الأوائل للتجارة والمقاولات المنفذة في قطاعات الاتصالات والبنية التحتية وأعمال الحفر وتمديد الشبكات داخل المملكة العربية السعودية."
+                title={language === "ar" ? "مشاريعنا - اتصالات وبنية تحتية" : "Our Projects - Telecom and Infrastructure"}
+                description={language === "ar" ? "مشاريع شركة عالم الأوائل للتجارة والمقاولات المنفذة في قطاعات الاتصالات والبنية التحتية وأعمال الحفر وتمديد الشبكات داخل المملكة العربية السعودية." : "Alam Al-Awael projects in telecom, infrastructure, excavation and network installation across Saudi Arabia."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/projects"
             />
             <section className="projects-hero">

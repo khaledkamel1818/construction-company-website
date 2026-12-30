@@ -49,8 +49,8 @@ function Infrastructure() {
     return (
         <main className="infrastructure-page" dir={direction}>
             <SEO
-                title="البنية التحتية والاتصالات - شبكات الألياف البصرية"
-                description="تنفيذ شبكات الألياف البصرية FTTH وشبكات الاتصالات والجيل الخامس وأعمال الحفر وتمديد الكهرباء والمياه والصرف الصحي للمشاريع السكنية في المملكة العربية السعودية."
+                title={language === "ar" ? "البنية التحتية والاتصالات - شبكات الألياف البصرية" : "Infrastructure and Telecom - Fiber-Optic Networks"}
+                description={language === "ar" ? "تنفيذ شبكات الألياف البصرية FTTH وشبكات الاتصالات والجيل الخامس وأعمال الحفر وتمديد الكهرباء والمياه والصرف الصحي للمشاريع السكنية في المملكة العربية السعودية." : "FTTH fiber-optic, telecom and 5G networks, excavation, and electricity, water and sewage works for residential projects in Saudi Arabia."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/services/infrastructure"
             />
             <section className="infra-prime-hero">

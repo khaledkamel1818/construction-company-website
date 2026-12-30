@@ -45,8 +45,8 @@ function Partners() {
     return (
         <main className="partners-page" dir={direction}>
             <SEO
-                title="شركاؤنا الاستراتيجيون"
-                description="شركاء شركة عالم الأوائل للتجارة والمقاولات: شركة الاتصالات السعودية STC، كير الدولية، شركة الاتصالات المتكاملة ITC، وضوئيات، وغيرها من كبرى الشركات الوطنية."
+                title={language === "ar" ? "شركاؤنا الاستراتيجيون" : "Our Strategic Partners"}
+                description={language === "ar" ? "شركاء شركة عالم الأوائل للتجارة والمقاولات: شركة الاتصالات السعودية STC، كير الدولية، شركة الاتصالات المتكاملة ITC، وضوئيات، وغيرها من كبرى الشركات الوطنية." : "Partners of Alam Al-Awael Trading and Contracting: Saudi Telecom Company (STC), Keir International, Integrated Telecom Company (ITC), Dawiyat and other major national companies."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/partners"
             />
             <section className="partners-hero">

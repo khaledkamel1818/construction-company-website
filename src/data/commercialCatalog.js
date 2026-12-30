@@ -82,7 +82,7 @@ export const commercialCategories = {
         eyebrowEn: "Business continuity starts with reliable service",
         descriptionAr: "صيانة شاملة للطابعات وآلات التصوير، تشمل تشخيص الأعطال والتنظيف الدوري والإصلاح وتوفير قطع الغيار.",
         descriptionEn: "Comprehensive printer and copier maintenance, including diagnostics, periodic cleaning, repairs and spare parts.",
-        image: "https://images.unsplash.com/photo-1581092921461-7031e3f4dac6?w=1600&h=900&fit=crop",
+        image: "/images/commercial/copiers/konica_copier.jpg",
         brands: [],
     },
 };

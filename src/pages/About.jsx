@@ -61,8 +61,8 @@ function About() {
     return (
         <main className="about-page" dir={direction}>
             <SEO
-                title="من نحن - شركة سعودية منذ 2013"
-                description="تعرف على شركة عالم الأوائل للتجارة والمقاولات، تأسست عام 2013 في الرياض، وتعمل في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية بشراكات استراتيجية مع STC وITC وكير الدولية."
+                title={language === "ar" ? "من نحن - شركة سعودية منذ 2013" : "About Us - A Saudi Company Since 2013"}
+                description={language === "ar" ? "تعرف على شركة عالم الأوائل للتجارة والمقاولات، تأسست عام 2013 في الرياض، وتعمل في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية بشراكات استراتيجية مع STC وITC وكير الدولية." : "Learn about Alam Al-Awael Trading and Contracting, established in Riyadh in 2013, delivering general contracting, infrastructure and fiber-optic networks in partnership with STC, ITC and Keir International."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/about"
             />
             <section className="about-hero">

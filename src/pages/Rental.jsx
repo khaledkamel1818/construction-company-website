@@ -29,8 +29,8 @@ function Rental() {
     return (
         <main className="rental-page" dir={direction}>
             <SEO
-                title="قطاع تأجير المعدات في الرياض"
-                description="معدات وآليات متاحة للإيجار الشهري داخل منطقة الرياض: حفارات، لودرات، جرافات، ضواغط هواء، ورافعات لمواقع المشاريع والإنشاءات."
+                title={language === "ar" ? "قطاع تأجير المعدات في الرياض" : "Equipment Rental in Riyadh"}
+                description={language === "ar" ? "معدات وآليات متاحة للإيجار الشهري داخل منطقة الرياض: حفارات، لودرات، جرافات، ضواغط هواء، ورافعات لمواقع المشاريع والإنشاءات." : "Equipment and machinery for monthly rental in the Riyadh region: excavators, loaders, bulldozers, air compressors and cranes for project and construction sites."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/services/rental"
             />
             <section className="rental-hero">

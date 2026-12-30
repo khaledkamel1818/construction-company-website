@@ -55,8 +55,8 @@ function CommercialCategory({ category }) {
     return (
         <main className="catalog-page" dir={direction}>
             <SEO
-                title={content.titleAr}
-                description={content.descriptionAr}
+                title={t(content.titleAr, content.titleEn)}
+                description={t(content.descriptionAr, content.descriptionEn)}
                 canonicalUrl={`https://www.alam-alaweal.com.sa/services/commercial/${category}`}
             />
             <section className="catalog-hero">

@@ -147,7 +147,7 @@ const services = [
         descriptionEn:
             "Comprehensive maintenance services for IT equipment and technical infrastructure.",
 
-        image: "https://images.unsplash.com/photo-1581092921461-7031e3f4dac6?w=600&h=400&fit=crop",
+        image: "/images/commercial/copiers/konica_copier.jpg",
         featuresAr: ["صيانة شاملة للأجهزة", "دعم فني للشبكات", "استشارات تقنية"],
         featuresEn: ["Comprehensive device maintenance", "Network technical support", "Technical consulting"]
     }

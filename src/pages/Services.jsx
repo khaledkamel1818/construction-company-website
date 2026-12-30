@@ -81,8 +81,8 @@ function Services() {
     return (
         <main className="services-page" dir={direction}>
             <SEO
-                title="خدماتنا - مقاولات وتجارة وتأجير معدات"
-                description="خدمات شركة عالم الأوائل للتجارة والمقاولات: قطاع البنية التحتية والاتصالات، قطاع التجارة والمبيعات (طابعات وأحبار وآلات تصوير)، وقطاع تأجير المعدات في منطقة الرياض."
+                title={language === "ar" ? "خدماتنا - مقاولات وتجارة وتأجير معدات" : "Our Services - Contracting, Trade and Equipment Rental"}
+                description={language === "ar" ? "خدمات شركة عالم الأوائل للتجارة والمقاولات: قطاع البنية التحتية والاتصالات، قطاع التجارة والمبيعات (طابعات وأحبار وآلات تصوير)، وقطاع تأجير المعدات في منطقة الرياض." : "Alam Al-Awael services: infrastructure and telecom, trade and sales (printers, inks and copiers), and equipment rental in the Riyadh region."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/services"
             />
             <section className="services-hero">

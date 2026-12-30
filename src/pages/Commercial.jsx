@@ -16,8 +16,8 @@ function Commercial() {
     return (
         <main className="commercial-page" dir={direction}>
             <SEO
-                title="قطاع التجارة والمبيعات - طابعات وأحبار وآلات تصوير"
-                description="توريد الطابعات وآلات التصوير والأحبار ومستلزمات المكاتب مع خدمات الصيانة والدعم الفني للمنشآت الحكومية والخاصة في المملكة العربية السعودية."
+                title={language === "ar" ? "قطاع التجارة والمبيعات - طابعات وأحبار وآلات تصوير" : "Trade and Sales - Printers, Inks and Copiers"}
+                description={language === "ar" ? "توريد الطابعات وآلات التصوير والأحبار ومستلزمات المكاتب مع خدمات الصيانة والدعم الفني للمنشآت الحكومية والخاصة في المملكة العربية السعودية." : "Supply of printers, copiers, inks and office supplies, with maintenance and technical support for government and private organizations in Saudi Arabia."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/services/commercial"
             />
             <section className="trade-hero">

@@ -52,8 +52,8 @@ function Contact() {
     return (
         <main className="contact-page" dir={direction}>
             <SEO
-                title="اتصل بنا - الرياض، السعودية"
-                description="تواصل مع شركة عالم الأوائل للتجارة والمقاولات: هاتف وواتساب 0559672075، بريد info@alam-alaweal.com.sa، مقرنا في الرياض بالمملكة العربية السعودية. لطلبات المشاريع والتوريد وتأجير المعدات."
+                title={language === "ar" ? "اتصل بنا - الرياض، السعودية" : "Contact Us - Riyadh, Saudi Arabia"}
+                description={language === "ar" ? "تواصل مع شركة عالم الأوائل للتجارة والمقاولات: هاتف وواتساب 0559672075، بريد info@alam-alaweal.com.sa، مقرنا في الرياض بالمملكة العربية السعودية. لطلبات المشاريع والتوريد وتأجير المعدات." : "Contact Alam Al-Awael Trading and Contracting: phone and WhatsApp 0559672075, email info@alam-alaweal.com.sa, based in Riyadh, Saudi Arabia. For project, supply and equipment rental requests."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/contact"
             />
             <section className="contact-hero">

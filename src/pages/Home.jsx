@@ -9,8 +9,8 @@ function Home() {
         <div className="home-page">
 
             <SEO
-                title="شركة مقاولات سعودية - مقاولات وبنية تحتية"
-                description="شركة عالم الأوائل للتجارة والمقاولات، شركة سعودية متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية وأعمال الحفر في المملكة."
+                title={language === "ar" ? "شركة مقاولات سعودية - مقاولات وبنية تحتية" : "Saudi Contracting Company - Contracting and Infrastructure"}
+                description={language === "ar" ? "شركة عالم الأوائل للتجارة والمقاولات، شركة سعودية متخصصة في المقاولات العامة والبنية التحتية وشبكات الألياف البصرية وأعمال الحفر في المملكة." : "Alam Al-Awael Trading and Contracting is a Saudi company specializing in general contracting, infrastructure, fiber-optic networks and excavation works."}
                 canonicalUrl="https://www.alam-alaweal.com.sa/"
             />
 
